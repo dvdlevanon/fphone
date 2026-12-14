@@ -1,0 +1,40 @@
+# F-Phone dev only: preconfigured Wi-Fi so the phone is reachable without a cable.
+# Template: tools/sync-pkgs.sh fills @WIFI_SSID@ / @WIFI_PSK@ from secrets/wifi.env
+# into the gitignored copy under pine/work. Never commit a rendered APKBUILD.
+pkgname=fphone-dev-wifi
+pkgver=1
+pkgrel=1
+pkgdesc="F-Phone dev: preconfigured Wi-Fi connection (NetworkManager keyfile)"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT"
+depends="networkmanager"
+options="!check"
+
+package() {
+	_dir="$pkgdir"/etc/NetworkManager/system-connections
+	install -d -m700 "$_dir"
+	cat > "$_dir"/fphone-dev-wifi.nmconnection <<-'EOF'
+	[connection]
+	id=fphone-dev-wifi
+	type=wifi
+	autoconnect=true
+
+	[wifi]
+	mode=infrastructure
+	ssid=@WIFI_SSID@
+	# Real chip MAC (Nura default is 'stable' = per-flash random): fixed router reservation.
+	cloned-mac-address=permanent
+
+	[wifi-security]
+	key-mgmt=wpa-psk
+	psk=@WIFI_PSK@
+
+	[ipv4]
+	method=auto
+
+	[ipv6]
+	method=auto
+	EOF
+	chmod 600 "$_dir"/fphone-dev-wifi.nmconnection
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# pmbootstrap with project-local config + work dir (never ~/.config or ~/.local).
+# Usage: tools/pmb <pmbootstrap args...>   e.g. tools/pmb status
+root=$(cd "$(dirname "$0")/.." && pwd)
+exec pmbootstrap -c "$root/pine/pmbootstrap_v3.cfg" "$@"

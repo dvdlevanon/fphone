@@ -1,0 +1,581 @@
+
+===== META
+Fri Dec 11 13:48:52 UTC 2026
+ 13:48:52 up 5 min,  0 users,  load average: 1.78, 1.36, 0.63
+300.17 1355.81
+PRETTY_NAME="postmarketOS v26.06"
+7.0.0
+screen_brightness=17/51
+root_dev=/dev/mmcblk2p2
+
+===== BOOT
+Startup finished in 4.607s (kernel) + 2min 4.113s (userspace) = 2min 8.721s 
+graphical.target reached after 10.283s in userspace.
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @10.283s
+└─multi-user.target @10.282s
+  └─eg25-manager.service @33.968s +353ms
+    └─basic.target @5.771s
+      └─dbus-broker.service @5.421s +178ms
+        └─dbus.socket @5.363s +441us
+          └─sysinit.target @5.357s
+            └─systemd-vconsole-setup.service @6.425s +140ms
+              └─systemd-journald.socket @2.373s +179us
+                └─system.slice @2.320s
+                  └─-.slice @2.320s
+units_active=182
+services_running=31
+user_services_running=52
+  sys  accounts-daemon.service
+  sys  apk-polkit-server.service
+  sys  avahi-daemon.service
+  sys  bluetooth.service
+  sys  colord.service
+  sys  dbus-:1.3-org.freedesktop.fwupd@0.service
+  sys  dbus-broker.service
+  sys  flatpak-system-helper.service
+  sys  gdm.service
+  sys  hkdm.service
+  sys  iio-sensor-proxy.service
+  sys  ModemManager.service
+  sys  NetworkManager.service
+  sys  polkit.service
+  sys  rtkit-daemon.service
+  sys  serial-getty@ttyS2.service
+  sys  sleep-inhibitor.service
+  sys  sshd.service
+  sys  systemd-journald.service
+  sys  systemd-logind.service
+  sys  systemd-nsresourced.service
+  sys  systemd-oomd.service
+  sys  systemd-timesyncd.service
+  sys  systemd-udevd.service
+  sys  tuned-ppd.service
+  sys  tuned.service
+  sys  udisks2.service
+  sys  upower.service
+  sys  user@10000.service
+  sys  user@114.service
+  sys  wpa_supplicant.service
+  user at-spi-dbus-bus.service
+  user dbus-:1.3-org.freedesktop.portal.IBus@0.service
+  user dbus-:1.3-org.gnome.Console@0.service
+  user dbus-:1.3-org.gnome.Identity@0.service
+  user dbus-:1.3-org.gnome.OnlineAccounts@0.service
+  user dbus-:1.3-org.gnome.ScreenSaver@0.service
+  user dbus-:1.3-org.gnome.Shell.CalendarServer@0.service
+  user dbus-:1.3-org.gnome.Shell.Notifications@0.service
+  user dbus-:1.3-org.gnome.Shell.SensorDaemon@0.service
+  user dbus-broker.service
+  user dconf.service
+  user evolution-addressbook-factory.service
+  user evolution-alarm-notify.service
+  user evolution-calendar-factory.service
+  user evolution-source-registry.service
+  user gnome-keyring-daemon.service
+  user gnome-session-manager@gnome.service
+  user gnome-session-monitor.service
+  user gnome-software.service
+  user gvfs-afc-volume-monitor.service
+  user gvfs-daemon.service
+  user gvfs-goa-volume-monitor.service
+  user gvfs-gphoto2-volume-monitor.service
+  user gvfs-metadata.service
+  user gvfs-mtp-volume-monitor.service
+  user gvfs-udisks2-volume-monitor.service
+  user localsearch-3.service
+  user mmsd-tng.service
+  user org.gnome.SettingsDaemon.A11ySettings.service
+  user org.gnome.SettingsDaemon.Color.service
+  user org.gnome.SettingsDaemon.Datetime.service
+  user org.gnome.SettingsDaemon.Housekeeping.service
+  user org.gnome.SettingsDaemon.Keyboard.service
+  user org.gnome.SettingsDaemon.MediaKeys.service
+  user org.gnome.SettingsDaemon.Power.service
+  user org.gnome.SettingsDaemon.PrintNotifications.service
+  user org.gnome.SettingsDaemon.Rfkill.service
+  user org.gnome.SettingsDaemon.ScreensaverProxy.service
+  user org.gnome.SettingsDaemon.Sharing.service
+  user org.gnome.SettingsDaemon.Smartcard.service
+  user org.gnome.SettingsDaemon.Sound.service
+  user org.gnome.SettingsDaemon.UsbProtection.service
+  user org.gnome.SettingsDaemon.Wwan.service
+  user org.gnome.Shell@user.service
+  user pipewire.service
+  user sm.puri.Chatty-daemon.service
+  user wireplumber.service
+  user xdg-desktop-portal-gnome.service
+  user xdg-desktop-portal-gtk.service
+  user xdg-desktop-portal.service
+  user xdg-document-portal.service
+  user xdg-permission-store.service
+
+===== PACKAGES_DISK
+packages=1143
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mmcblk2p2          111.2G      2.1G    103.3G   2% /
+/dev/mmcblk2p1          486.0M     48.4M    437.7M  10% /boot
+1.9G	/usr
+
+===== MEMORY
+MemTotal:        3946140 kB
+MemFree:         1799744 kB
+MemAvailable:    2338892 kB
+Buffers:           44060 kB
+Cached:           869432 kB
+SwapTotal:       5919740 kB
+SwapFree:        5919740 kB
+AnonPages:        796836 kB
+Shmem:            162108 kB
+Slab:             196924 kB
+KernelStack:       14464 kB
+PageTables:        22248 kB
+SecPageTables:       420 kB
+processes=331 threads=4/901
+-- top 30 processes by RSS (kB): pid rss pss? name
+239520 1814 gnome-shell
+215316 835 gnome-shell
+188016 2319 gnome-software
+165864 2042 postmarketos-we
+154640 3905 kgx
+111768 2008 chatty
+109592 944 chatty
+81080 1127 xdg-desktop-por
+80896 2368 xdg-desktop-por
+69356 1906 goa-daemon
+69356 1315 goa-daemon
+63332 1087 wireplumber
+63160 2303 wireplumber
+47028 2316 evolution-alarm
+35600 638 tuned
+35280 914 gjs
+34984 1962 gjs
+33524 1937 evolution-addre
+33348 1966 gjs
+33244 1317 evolution-addre
+31360 1002 gjs
+31344 1899 evolution-sourc
+31328 2150 gjs
+31312 1307 evolution-sourc
+31264 917 gjs
+30696 760 tuned-ppd
+29700 1910 evolution-calen
+28700 2774 fwupd
+26396 1983 gsd-media-keys
+26236 932 gsd-media-keys
+-- total RSS of all user-owned processes (kB, double-counts shared)
+1852248
+
+===== CPU_IDLE_60s
+cpu_busy_pct=12.51  (of all 6 cores)
+context_switches_per_s=2491  interrupts_per_s=3285
+-- processes using CPU during the 60 s (ticks, 100/s)
+1190 4151 glycin-image-rs
+1018 2319 gnome-software
+501 4144 glycin-image-rs
+358 3905 kgx
+171 1930 gvfsd-metadata
+58 1656 dbus-broker
+48 1814 gnome-shell
+43 835 gnome-shell
+40 489 kworker/u27:2-brcmf_wq/mmc0:0001:1
+31 89 sugov:0
+27 4473 sh
+27 363 systemd-oomd
+18 15 rcu_preempt
+18 1329 goa-identity-se
+17 9 kworker/0:0-events
+16 1919 goa-identity-se
+12 471 brcmf_wdog/mmc0:0001:1
+9 90 sugov:4
+6 522 sleep-inhibitor
+6 51 kworker/u25:3-thermal_events
+some avg10=2.27 avg60=1.85 avg300=1.81 total=13518916
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=64
+full avg10=0.00 avg60=0.00 avg300=0.00 total=64
+some avg10=0.00 avg60=0.11 avg300=0.24 total=2739279
+full avg10=0.00 avg60=0.10 avg300=0.20 total=2282240
+
+===== FREQ_THERMAL
+policy0 cur=816000
+policy4 cur=816000
+gpu cur=200000000
+  600000000:        32        16         9         6         0      4294
+Total transition : 158
+rk818-battery=20000
+cpu-thermal=52222
+gpu-thermal=51111
+cpufreq-cpu0 0/3
+cpufreq-cpu4 0/6
+devfreq-ff9a0000.gpu 0/4
+-- cpu time in each frequency since boot (policy4 = big cores, 10ms units)
+408000 0
+600000 0
+816000 23703
+1008000 1022
+1200000 609
+1416000 1346
+1500000 11878
+408000 0
+600000 27595
+816000 3458
+1008000 7506
+
+===== POWER
+status=Charging
+capacity=64
+voltage_now=4178000
+current_now=1259000
+charge_full=2916000
+charge_full_design=3000000
+note: current_now is battery current; while charging it is not the system's power use
+rk818-battery online=1
+rk818-usb online=
+tcpm-source-psy-4-0022 online=1
+
+===== GRAPHICS_SESSION
+XDG_SESSION_TYPE=tty
+bus
+pipewire-0
+pipewire-0-manager
+pipewire-0-manager.lock
+pipewire-0.lock
+pulse
+wayland-0
+wayland-0.lock
+processes_mapping_gpu=3
+
+===== UI_PACKAGES
+postmarketos-ui-gnome-mobile
+-- postmarketos-ui-gnome-mobile depends:
+bolt
+dbus-x11
+gdm
+gnome-browser-connector
+gnome-control-center
+gnome-initial-setup
+gnome-online-accounts
+gnome-remote-desktop
+gnome-shell-extensions
+gnome-shell-mobile
+gnome-user-docs
+gsettings-desktop-schemas
+pinentry-gnome
+polkit-gnome
+postmarketos-base-ui-gnome-mobile
+tracker
+tracker-miners
+udisks2
+xdg-desktop-portal-gnome
+
+
+===== PROCESSES_FULL
+1814|user|239124|/usr/bin/gnome-shell|gnome-shell-mobile-999948.0-r3|/usr/bin/gnome-shell --mode=user 
+835|gdm-greeter|215264|/usr/bin/gnome-shell|gnome-shell-mobile-999948.0-r3|/usr/bin/gnome-shell --mode=gdm 
+2319|user|187404|/usr/bin/gnome-software|gnome-software-50.3-r0|/usr/bin/gnome-software --gapplication-service 
+2042|user|165864|/usr/bin/postmarketos-welcome|postmarketos-welcome-0.9.1-r0|/usr/bin/postmarketos-welcome --autolaunch 
+3905|user|154640|/usr/bin/kgx|gnome-console-50.0-r0|/usr/bin/kgx --gapplication-service 
+2008|user|111768|/usr/bin/chatty|chatty-0.8.9-r9|/usr/bin/chatty --gapplication-service 
+944|gdm-greeter|109592|/usr/bin/chatty|chatty-0.8.9-r9|/usr/bin/chatty --gapplication-service 
+1127|gdm-greeter|81080|/usr/libexec/xdg-desktop-portal-gnome|xdg-desktop-portal-gnome-50.0-r0|/usr/libexec/xdg-desktop-portal-gnome 
+2368|user|80896|/usr/libexec/xdg-desktop-portal-gnome|xdg-desktop-portal-gnome-50.0-r0|/usr/libexec/xdg-desktop-portal-gnome 
+1906|user|69356|/usr/libexec/goa-daemon|gnome-online-accounts-3.58.1-r0|/usr/libexec/goa-daemon 
+1315|gdm-greeter|69356|/usr/libexec/goa-daemon|gnome-online-accounts-3.58.1-r0|/usr/libexec/goa-daemon 
+1087|gdm-greeter|63332|/usr/bin/wireplumber|wireplumber-0.5.15-r0|/usr/bin/wireplumber 
+2303|user|63160|/usr/bin/wireplumber|wireplumber-0.5.15-r0|/usr/bin/wireplumber 
+2316|user|47028|/usr/libexec/evolution-data-server/evolution-alarm-notify|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-data-server/evolution-alarm-notify 
+638|root|35600|/usr/bin/python3|python3-3.14.11-r0|/usr/bin/python3 -Es /usr/sbin/tuned -l -P 
+914|gdm-greeter|35280|/usr/bin/gjs|gjs-1.88.1-r0|/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.SensorDaemon 
+1962|user|34984|/usr/bin/gjs-console|gjs-1.88.1-r0|/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.SensorDaemon 
+1937|user|33524|/usr/libexec/evolution-addressbook-factory|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-addressbook-factory 
+1966|user|33348|/usr/bin/gjs-console|gjs-1.88.1-r0|/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications 
+1317|gdm-greeter|33244|/usr/libexec/evolution-addressbook-factory|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-addressbook-factory 
+1002|gdm-greeter|31360|/usr/bin/gjs|gjs-1.88.1-r0|/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver 
+1899|user|31344|/usr/libexec/evolution-source-registry|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-source-registry 
+2150|user|31328|/usr/bin/gjs-console|gjs-1.88.1-r0|/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver 
+1307|gdm-greeter|31312|/usr/libexec/evolution-source-registry|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-source-registry 
+917|gdm-greeter|31264|/usr/bin/gjs|gjs-1.88.1-r0|/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications 
+760|root|30696|/usr/bin/python3|python3-3.14.11-r0|/usr/bin/python3 -Es /usr/sbin/tuned-ppd -l 
+1910|user|29700|/usr/libexec/evolution-calendar-factory|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-calendar-factory 
+2774|root|28700|/usr/libexec/fwupd/fwupd|fwupd-2.0.20-r4|/usr/libexec/fwupd/fwupd 
+1983|user|26396|/usr/libexec/gsd-media-keys|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-media-keys 
+932|gdm-greeter|26236|/usr/libexec/gsd-media-keys|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-media-keys 
+1291|gdm-greeter|25384|/usr/libexec/xdg-desktop-portal-gtk|xdg-desktop-portal-gtk-1.15.3-r1|/usr/libexec/xdg-desktop-portal-gtk 
+2726|user|25312|/usr/libexec/xdg-desktop-portal-gtk|xdg-desktop-portal-gtk-1.15.3-r1|/usr/libexec/xdg-desktop-portal-gtk 
+1988|user|24544|/usr/libexec/gsd-power|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-power 
+2135|user|24284|/usr/lib/ibus/ibus-extension-gtk3|ibus-1.5.35-r0|/usr/lib/ibus/ibus-extension-gtk3 
+934|gdm-greeter|24208|/usr/libexec/gsd-power|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-power 
+1982|user|23440|/usr/libexec/gsd-keyboard|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-keyboard 
+1978|user|22972|/usr/libexec/gsd-color|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-color 
+522|root|22468|/usr/bin/python3|python3-3.14.11-r0|/usr/bin/python3 /usr/bin/sleep-inhibitor 
+930|gdm-greeter|21348|/usr/libexec/gsd-keyboard|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-keyboard 
+1886|user|20140|/usr/libexec/gnome-shell-calendar-server|gnome-shell-mobile-999948.0-r3|/usr/libexec/gnome-shell-calendar-server 
+2322|user|19112|/usr/libexec/localsearch-3|localsearch-3.11.1-r0|/usr/libexec/localsearch-3 
+2139|user|18340|/usr/libexec/gsd-printer|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-printer 
+1649|user|18260|/usr/bin/mmsdtng|mmsd-tng-2.6.4-r25|/usr/bin/mmsdtng 
+771|gdm-greeter|18124|/usr/bin/mmsdtng|mmsd-tng-2.6.4-r25|/usr/bin/mmsdtng 
+597|root|17832|/usr/sbin/ModemManager|modemmanager-1.25.95_git20260527-r1|/usr/sbin/ModemManager --test-quick-suspend-resume 
+492|root|17388|/usr/sbin/NetworkManager|networkmanager-99991.52.2-r1|/usr/sbin/NetworkManager --no-daemon 
+2307|user|15596|/usr/bin/pulseaudio|pulseaudio-17.0-r7|/usr/bin/pulseaudio --start --log-target=syslog 
+1096|gdm-greeter|15456|/usr/bin/pulseaudio|pulseaudio-17.0-r7|/usr/bin/pulseaudio --start --log-target=syslog 
+319|root|14608|/usr/lib/systemd/systemd-journald|systemd-journald-261-r0|/usr/lib/systemd/systemd-journald 
+3718|root|13860|/usr/libexec/flatpak-system-helper|flatpak-1.16.6_git20261120-r0|/usr/libexec/flatpak-system-helper 
+1990|user|12832|/usr/libexec/gsd-print-notifications|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-print-notifications 
+1|root|12460|/sbin/init|systemd-261-r0|/sbin/init 
+531|root|12432|/usr/libexec/udisks2/udisksd|udisks2-2.11.0-r2|/usr/libexec/udisks2/udisksd 
+387|root|12220|/usr/lib/systemd/systemd-udevd|systemd-udevd-261-r0|/usr/lib/systemd/systemd-udevd 
+876|colord|12040|/usr/libexec/colord|colord-1.4.8-r4|/usr/libexec/colord 
+2325|user|11836|/usr/libexec/xdg-desktop-portal|xdg-desktop-portal-1.21.2-r0|/usr/libexec/xdg-desktop-portal 
+1097|gdm-greeter|11704|/usr/libexec/xdg-desktop-portal|xdg-desktop-portal-1.21.2-r0|/usr/libexec/xdg-desktop-portal 
+493|root|11632|/usr/libexec/apk-polkit/apk-polkit-server|apk-polkit-rs-3.0.2-r0|/usr/libexec/apk-polkit/apk-polkit-server 
+1979|user|11548|/usr/libexec/gsd-datetime|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-datetime 
+1803|user|10948|/usr/libexec/gnome-session-service|gnome-session-999950.1-r0|/usr/libexec/gnome-session-service --session=gnome 
+821|gdm-greeter|10552|/usr/libexec/gnome-session-service|gnome-session-999950.1-r0|/usr/libexec/gnome-session-service --session=gnome-login 
+1636|user|10072|/usr/lib/systemd/systemd|systemd-261-r0|/usr/lib/systemd/systemd --user 
+738|gdm-greeter|9760|/usr/lib/systemd/systemd|systemd-261-r0|/usr/lib/systemd/systemd --user 
+1714|user|9680|/usr/libexec/gnome-session-init-worker|gnome-session-999950.1-r0|/usr/libexec/gnome-session-init-worker gnome 
+783|gdm-greeter|9576|/usr/libexec/gnome-session-init-worker|gnome-session-999950.1-r0|/usr/libexec/gnome-session-init-worker gnome-login 
+512|polkitd|9476|/usr/lib/polkit-1/polkitd|polkit-9999127-r2|/usr/lib/polkit-1/polkitd --no-debug --log-level=notice 
+1980|user|8664|/usr/libexec/gsd-housekeeping|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-housekeeping 
+1338|root|8612|gdm-session-worker [pam/gdm-password]||gdm-session-worker [pam/gdm-password] 
+1997|user|8592|/usr/libexec/gsd-sharing|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-sharing 
+938|gdm-greeter|8416|/usr/libexec/gsd-sharing|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-sharing 
+1648|user|8404|/usr/bin/gnome-keyring-daemon|gnome-keyring-999950.0-r1|/usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user
+702|root|8304|gdm-session-worker [pam/gdm-launch-environment]||gdm-session-worker [pam/gdm-launch-environment] 
+533|root|8204|/sbin/wpa_supplicant|wpa_supplicant-2.11-r4|/sbin/wpa_supplicant -u 
+770|gdm-greeter|8148|/usr/bin/gnome-keyring-daemon|gnome-keyring-999950.0-r1|/usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user
+644|root|8136|/usr/sbin/gdm|gdm-999950.0-r3|/usr/sbin/gdm 
+2004|user|8108|/usr/libexec/gsd-usb-protection|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-usb-protection 
+943|gdm-greeter|8000|/usr/libexec/gsd-usb-protection|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-usb-protection 
+2235|user|7852|/usr/libexec/gvfs/gvfs-udisks2-volume-monitor|gvfs-1.60.1-r0|/usr/libexec/gvfs/gvfs-udisks2-volume-monitor 
+4468|root|7584|sshd-session.pam: user [priv]||sshd-session.pam: user [priv]       
+2005|user|7432|/usr/libexec/gsd-wwan|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-wwan 
+547|root|7256|/usr/libexec/iio-sensor-proxy|iio-sensor-proxy-3.9-r2|/usr/libexec/iio-sensor-proxy 
+1999|user|7240|/usr/libexec/gsd-sound|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-sound 
+1085|gdm-greeter|7012|/usr/bin/pipewire|pipewire-1.6.8-r4|/usr/bin/pipewire 
+788|root|6992|/usr/libexec/upowerd|upower-99991.91.0-r2|/usr/libexec/upowerd 
+933|gdm-greeter|6968|/usr/bin/ibus-daemon|ibus-1.5.35-r0|ibus-daemon --panel disable 
+1963|user|6968|/usr/bin/ibus-daemon|ibus-1.5.35-r0|ibus-daemon --panel disable 
+2301|user|6956|/usr/bin/pipewire|pipewire-1.6.8-r4|/usr/bin/pipewire 
+1919|user|6916|/usr/libexec/goa-identity-service|gnome-online-accounts-3.58.1-r0|/usr/libexec/goa-identity-service 
+1329|gdm-greeter|6912|/usr/libexec/goa-identity-service|gnome-online-accounts-3.58.1-r0|/usr/libexec/goa-identity-service 
+2362|user|6472|/usr/libexec/pulse/gsettings-helper|pulseaudio-17.0-r7|/usr/libexec/pulse/gsettings-helper 
+1129|gdm-greeter|6472|/usr/libexec/pulse/gsettings-helper|pulseaudio-17.0-r7|/usr/libexec/pulse/gsettings-helper 
+872|gdm-greeter|6068|/usr/libexec/at-spi2-registryd|at-spi2-core-2.60.5-r0|/usr/libexec/at-spi2-registryd --use-gnome-session 
+1848|user|6032|/usr/libexec/at-spi2-registryd|at-spi2-core-2.60.5-r0|/usr/libexec/at-spi2-registryd --use-gnome-session 
+762|root|6000|/usr/libexec/qmi-proxy|libqmi-1.38.0_git20260414-r0|/usr/libexec/qmi-proxy 
+2249|user|5960|/usr/libexec/gvfs/gvfs-afc-volume-monitor|gvfs-afc-1.60.1-r0|/usr/libexec/gvfs/gvfs-afc-volume-monitor 
+937|gdm-greeter|5752|/usr/libexec/gsd-rfkill|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-rfkill 
+1991|user|5736|/usr/libexec/gsd-rfkill|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-rfkill 
+2133|user|5724|/usr/lib/ibus/ibus-dconf|ibus-1.5.35-r0|/usr/lib/ibus/ibus-dconf 
+1998|user|5692|/usr/libexec/gsd-smartcard|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-smartcard 
+1794|user|5664|/usr/libexec/gvfs/gvfsd|gvfs-1.60.1-r0|/usr/libexec/gvfs/gvfsd 
+1021|gdm-greeter|5660|/usr/lib/ibus/ibus-dconf|ibus-1.5.35-r0|/usr/lib/ibus/ibus-dconf 
+940|gdm-greeter|5608|/usr/libexec/gsd-smartcard|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-smartcard 
+1061|gdm-greeter|5588|/usr/lib/ibus/ibus-engine-simple|ibus-1.5.35-r0|/usr/lib/ibus/ibus-engine-simple 
+661|root|5556|/usr/libexec/accounts-daemon|accountsservice-999923.13.9-r0|/usr/libexec/accounts-daemon 
+2260|user|5544|/usr/libexec/gvfs/gvfs-gphoto2-volume-monitor|gvfs-gphoto2-1.60.1-r0|/usr/libexec/gvfs/gvfs-gphoto2-volume-monitor 
+812|gdm-greeter|5536|/usr/libexec/gvfs/gvfsd|gvfs-1.60.1-r0|/usr/libexec/gvfs/gvfsd 
+2271|user|5496|/usr/lib/ibus/ibus-engine-simple|ibus-1.5.35-r0|/usr/lib/ibus/ibus-engine-simple 
+1800|user|5416|/usr/libexec/gvfs/gvfsd-fuse|gvfs-fuse-1.60.1-r0|/usr/libexec/gvfs/gvfsd-fuse /run/user/10000/gvfs -f 
+818|gdm-greeter|5384|/usr/libexec/gvfs/gvfsd-fuse|gvfs-fuse-1.60.1-r0|/usr/libexec/gvfs/gvfsd-fuse /run/user/114/gvfs -f 
+1031|gdm-greeter|5384|/usr/lib/ibus/ibus-portal|ibus-1.5.35-r0|/usr/lib/ibus/ibus-portal 
+2174|user|5376|/usr/lib/ibus/ibus-portal|ibus-1.5.35-r0|/usr/lib/ibus/ibus-portal 
+1840|user|5276|/usr/libexec/at-spi-bus-launcher|at-spi2-core-2.60.5-r0|/usr/libexec/at-spi-bus-launcher 
+859|gdm-greeter|5260|/usr/libexec/at-spi-bus-launcher|at-spi2-core-2.60.5-r0|/usr/libexec/at-spi-bus-launcher 
+4472|user|5260|sshd-session.pam: user@notty||sshd-session.pam: user@notty        
+524|root|5252|/usr/lib/systemd/systemd-logind|systemd-logind-261-r0|/usr/lib/systemd/systemd-logind 
+2241|user|5188|/usr/libexec/gvfs/gvfs-mtp-volume-monitor|gvfs-1.60.1-r0|/usr/libexec/gvfs/gvfs-mtp-volume-monitor 
+1930|user|5144|/usr/libexec/gvfs/gvfsd-metadata|gvfs-1.60.1-r0|/usr/libexec/gvfs/gvfsd-metadata 
+1205|gdm-greeter|5132|/usr/libexec/gvfs/gvfsd-metadata|gvfs-1.60.1-r0|/usr/libexec/gvfs/gvfsd-metadata 
+2337|user|4972|/usr/libexec/xdg-document-portal|xdg-document-portal-1.21.2-r0|/usr/libexec/xdg-document-portal 
+1977|user|4916|/usr/libexec/gsd-a11y-settings|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-a11y-settings 
+929|gdm-greeter|4852|/usr/libexec/gsd-a11y-settings|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-a11y-settings 
+1109|gdm-greeter|4828|/usr/libexec/xdg-document-portal|xdg-document-portal-1.21.2-r0|/usr/libexec/xdg-document-portal 
+2255|user|4716|/usr/libexec/gvfs/gvfs-goa-volume-monitor|gvfs-goa-1.60.1-r0|/usr/libexec/gvfs/gvfs-goa-volume-monitor 
+1994|user|4688|/usr/libexec/gsd-screensaver-proxy|gnome-settings-daemon-mobile-999948.0-r1|/usr/libexec/gsd-screensaver-proxy 
+4272|root|4668|sshd.pam: /usr/sbin/sshd.pam -D [listener] 0 of 10-100 startups||sshd.pam: /usr/sbin/sshd.pam -D [listener] 0 of 10-100 startups 
+1955|user|4520|/usr/libexec/dconf-service|dconf-0.49.0-r1|/usr/libexec/dconf-service 
+1081|gdm-greeter|4496|/usr/libexec/dconf-service|dconf-0.49.0-r1|/usr/libexec/dconf-service 
+2021|user|4456|/usr/libexec/gcr-ssh-agent|gcr-ssh-agent-4.4.0.1-r1|/usr/libexec/gcr-ssh-agent --base-dir /run/user/10000/gcr 
+1888|user|4320|/usr/libexec/xdg-permission-store|xdg-desktop-portal-1.21.2-r0|/usr/libexec/xdg-permission-store 
+779|gdm-greeter|4312|/usr/libexec/gdm-wayland-session|gdm-999950.0-r3|/usr/libexec/gdm-wayland-session gnome-session --session gnome-login 
+558|root|4312|/usr/lib/bluetooth/bluetoothd|bluez-5.86-r2|/usr/lib/bluetooth/bluetoothd 
+896|gdm-greeter|4300|/usr/libexec/xdg-permission-store|xdg-desktop-portal-1.21.2-r0|/usr/libexec/xdg-permission-store 
+1709|user|4300|/usr/libexec/gdm-wayland-session|gdm-999950.0-r3|/usr/libexec/gdm-wayland-session /usr/bin/gnome-session 
+363|systemd-oom|4132|/usr/lib/systemd/systemd-oomd|systemd-261-r0|/usr/lib/systemd/systemd-oomd 
+364|systemd-timesync|4072|/usr/lib/systemd/systemd-timesyncd|systemd-timesyncd-261-r0|/usr/lib/systemd/systemd-timesyncd 
+4144|user|4044|/usr/libexec/glycin-loaders/2+/glycin-image-rs|glycin-image-rs-2.1.5-r0|/usr/libexec/glycin-loaders/2+/glycin-image-rs --dbus-fd 39 
+4151|user|3868|/usr/libexec/glycin-loaders/2+/glycin-image-rs|glycin-image-rs-2.1.5-r0|/usr/libexec/glycin-loaders/2+/glycin-image-rs --dbus-fd 43 
+1784|user|3736|/usr/libexec/gnome-session-ctl|gnome-session-999950.1-r0|/usr/libexec/gnome-session-ctl --monitor 
+803|gdm-greeter|3684|/usr/libexec/gnome-session-ctl|gnome-session-999950.1-r0|/usr/libexec/gnome-session-ctl --monitor 
+491|messagebus|3576|/usr/bin/dbus-broker|dbus-broker-999937-r1|dbus-broker --log 10 --controller 9 --machine-id 6f44178e42e24661b5083d13708d0a13 --max-bytes 536870
+6670|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+6669|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+5712|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+5711|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+5282|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+392|root|3308|/usr/lib/systemd/systemd-nsresourced|systemd-261-r0|/usr/lib/systemd/systemd-nsresourced 
+1656|user|3140|/usr/bin/dbus-broker|dbus-broker-999937-r1|dbus-broker --log 10 --controller 9 --machine-id 6f44178e42e24661b5083d13708d0a13 --max-bytes 100000
+475|messagebus|2920|/usr/bin/dbus-broker-launch|dbus-broker-999937-r1|/usr/bin/dbus-broker-launch --scope system --audit 
+1638|user|2684|(sd-pam)||(sd-pam) 
+743|gdm-greeter|2668|(sd-pam)||(sd-pam) 
+1846|user|2608|/usr/bin/dbus-daemon|dbus-99991.16.2-r1|/usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-a
+777|gdm-greeter|2544|/usr/bin/dbus-broker-launch|dbus-broker-999937-r1|/usr/bin/dbus-broker-launch --scope user 
+865|gdm-greeter|2536|/usr/bin/dbus-daemon|dbus-99991.16.2-r1|/usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-a
+1655|user|2532|/usr/bin/dbus-broker-launch|dbus-broker-999937-r1|/usr/bin/dbus-broker-launch --scope user 
+2035|user|2448|/usr/bin/mpris-proxy|bluez-5.86-r2|/usr/bin/mpris-proxy 
+778|gdm-greeter|2416|/usr/bin/dbus-broker|dbus-broker-999937-r1|dbus-broker --log 10 --controller 9 --machine-id 6f44178e42e24661b5083d13708d0a13 --max-bytes 100000
+494|avahi|2188|avahi-daemon: running [pine64-pinephonepro.local]||avahi-daemon: running [pine64-pinephonepro.local] 
+3599|dnsmasq|2012|/usr/sbin/dnsmasq|dnsmasq-dnssec-dbus-2.92_p2-r0|/usr/sbin/dnsmasq --no-resolv --keep-in-foreground --no-hosts --bind-interfaces --pid-file=/run/Netw
+510|root|1616|/usr/sbin/hkdm|hkdm-0.3.2-r0|/usr/sbin/hkdm 
+515|rtkit|1552|/usr/libexec/rtkit-daemon|rtkit-0.14-r0|/usr/libexec/rtkit-daemon 
+4473|user|1184|/usr/bin/busybox||sh -s 
+7524|user|1140|/usr/bin/busybox||sh -s 
+3913|user|1128|/usr/bin/busybox||/bin/ash 
+662|root|1036|/usr/sbin/agetty||/usr/sbin/agetty --noreset --noclear --keep-baud 115200,57600,38400,9600 - vt220 
+133|root|1028|/usr/bin/logger|logger-2.42.3-r1|logger -t [pmOS-rd] -p user.info 
+7525|user|980|/usr/bin/busybox||sort -t| -k3 -rn 
+131|root|980|/bin/busybox|busybox-1.37.0-r32|/bin/busybox ash /init splash 
+518|avahi|936|avahi-daemon: chroot helper||avahi-daemon: chroot helper 
+132|root|900|/usr/bin/tee|busybox-1.37.0-r32|tee /pmOS_init.log 
+4142|user|756|/usr/bin/bwrap|bubblewrap-0.12.0-r0|bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld
+4149|user|744|/usr/bin/bwrap|bubblewrap-0.12.0-r0|bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld
+4143|user|704|/usr/bin/bwrap|bubblewrap-0.12.0-r0|bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld
+4150|user|692|/usr/bin/bwrap|bubblewrap-0.12.0-r0|bwrap --unshare-all --die-with-parent --chdir / --ro-bind /usr /usr --dev /dev --ro-bind-try /etc/ld
+1122|root|664|/usr/bin/fusermount3|fuse3-3.18.3-r0|fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/114/doc 
+2359|root|648|/usr/bin/fusermount3|fuse3-3.18.3-r0|fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/10000/doc 
+195|root|640|/usr/bin/unudhcpd|unudhcpd-0.3.0-r0|unudhcpd -i usb0 -s 172.16.42.1 -c 172.16.42.2 
+kernel_threads=138
+
+===== SERVICES_PACKAGES
+accounts-daemon.service|system|/usr/lib/systemd/system/accounts-daemon.service|accountsservice-999923.13.9-r0
+apk-polkit-server.service|system|/usr/lib/systemd/system/apk-polkit-server.service|apk-polkit-rs-systemd-3.0.2-r0
+avahi-daemon.service|system|/usr/lib/systemd/system/avahi-daemon.service|avahi-systemd-0.9_rc4-r0
+bluetooth.service|system|/usr/lib/systemd/system/bluetooth.service|bluez-systemd-5.86-r2
+colord.service|system|/usr/lib/systemd/system/colord.service|colord-systemd-1.4.8-r4
+dbus-:1.3-org.freedesktop.fwupd@0.service|system|/run/systemd/transient/dbus-:1.3-org.freedesktop.fwupd@0.service|
+dbus-broker.service|system|/usr/lib/systemd/system/dbus-broker.service|dbus-broker-systemd-999937-r1
+flatpak-system-helper.service|system|/usr/lib/systemd/system/flatpak-system-helper.service|flatpak-systemd-1.16.6_git20261120-r0
+gdm.service|system|/usr/lib/systemd/system/gdm.service|gdm-systemd-999950.0-r3
+hkdm.service|system|/usr/lib/systemd/system/hkdm.service|hkdm-systemd-0.3.2-r0
+iio-sensor-proxy.service|system|/usr/lib/systemd/system/iio-sensor-proxy.service|iio-sensor-proxy-systemd-3.9-r2
+ModemManager.service|system|/usr/lib/systemd/system/ModemManager.service|modemmanager-systemd-1.25.95_git20260527-r1
+NetworkManager.service|system|/usr/lib/systemd/system/NetworkManager.service|networkmanager-systemd-99991.52.2-r1
+polkit.service|system|/usr/lib/systemd/system/polkit.service|polkit-systemd-9999127-r2
+rtkit-daemon.service|system|/usr/lib/systemd/system/rtkit-daemon.service|rtkit-systemd-0.14-r0
+serial-getty@ttyS2.service|system|/usr/lib/systemd/system/serial-getty@.service|systemd-261-r0
+sleep-inhibitor.service|system|/usr/lib/systemd/system/sleep-inhibitor.service|sleep-inhibitor-systemd-1.25-r2
+sshd.service|system|/usr/lib/systemd/system/sshd.service|openssh-server-pam-systemd-122-r0
+systemd-journald.service|system|/usr/lib/systemd/system/systemd-journald.service|systemd-journald-261-r0
+systemd-logind.service|system|/usr/lib/systemd/system/systemd-logind.service|systemd-logind-261-r0
+systemd-nsresourced.service|system|/usr/lib/systemd/system/systemd-nsresourced.service|systemd-261-r0
+systemd-oomd.service|system|/usr/lib/systemd/system/systemd-oomd.service|systemd-261-r0
+systemd-timesyncd.service|system|/usr/lib/systemd/system/systemd-timesyncd.service|systemd-timesyncd-261-r0
+systemd-udevd.service|system|/usr/lib/systemd/system/systemd-udevd.service|systemd-udevd-261-r0
+tuned-ppd.service|system|/usr/lib/systemd/system/tuned-ppd.service|tuned-systemd-2.27.0-r1
+tuned.service|system|/usr/lib/systemd/system/tuned.service|tuned-systemd-2.27.0-r1
+udisks2.service|system|/usr/lib/systemd/system/udisks2.service|udisks2-systemd-2.11.0-r2
+upower.service|system|/usr/lib/systemd/system/upower.service|upower-systemd-99991.91.0-r2
+user@10000.service|system|/usr/lib/systemd/system/user@.service|systemd-261-r0
+user@114.service|system|/usr/lib/systemd/system/user@.service|systemd-261-r0
+wpa_supplicant.service|system|/usr/lib/systemd/system/wpa_supplicant.service|wpa_supplicant-systemd-2.11-r4
+at-spi-dbus-bus.service|user|/usr/lib/systemd/user/at-spi-dbus-bus.service|at-spi2-core-systemd-2.60.5-r0
+dbus-:1.3-org.freedesktop.portal.IBus@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.freedesktop.portal.IBus@0.service|
+dbus-:1.3-org.gnome.Console@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.Console@0.service|
+dbus-:1.3-org.gnome.Identity@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.Identity@0.service|
+dbus-:1.3-org.gnome.OnlineAccounts@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.OnlineAccounts@0.service|
+dbus-:1.3-org.gnome.ScreenSaver@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.ScreenSaver@0.service|
+dbus-:1.3-org.gnome.Shell.CalendarServer@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.Shell.CalendarServer@0.service|
+dbus-:1.3-org.gnome.Shell.Notifications@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.Shell.Notifications@0.service|
+dbus-:1.3-org.gnome.Shell.SensorDaemon@0.service|user|/run/user/10000/systemd/transient/dbus-:1.3-org.gnome.Shell.SensorDaemon@0.service|
+dbus-broker.service|user|/usr/lib/systemd/user/dbus-broker.service|dbus-broker-systemd-999937-r1
+dconf.service|user|/usr/lib/systemd/user/dconf.service|dconf-systemd-0.49.0-r1
+evolution-addressbook-factory.service|user|/usr/lib/systemd/user/evolution-addressbook-factory.service|evolution-data-server-systemd-3.60.2-r2
+evolution-alarm-notify.service|user|/usr/lib/systemd/user/evolution-alarm-notify.service|evolution-data-server-systemd-3.60.2-r2
+evolution-calendar-factory.service|user|/usr/lib/systemd/user/evolution-calendar-factory.service|evolution-data-server-systemd-3.60.2-r2
+evolution-source-registry.service|user|/usr/lib/systemd/user/evolution-source-registry.service|evolution-data-server-systemd-3.60.2-r2
+gnome-keyring-daemon.service|user|/usr/lib/systemd/user/gnome-keyring-daemon.service|gnome-keyring-systemd-999950.0-r1
+gnome-session-manager@gnome.service|user|/usr/lib/systemd/user/gnome-session-manager@.service|gnome-session-systemd-999950.1-r0
+gnome-session-monitor.service|user|/usr/lib/systemd/user/gnome-session-monitor.service|gnome-session-systemd-999950.1-r0
+gnome-software.service|user|/usr/lib/systemd/user/gnome-software.service|gnome-software-systemd-50.3-r0
+gvfs-afc-volume-monitor.service|user|/usr/lib/systemd/user/gvfs-afc-volume-monitor.service|gvfs-systemd-1.60.1-r0
+gvfs-daemon.service|user|/usr/lib/systemd/user/gvfs-daemon.service|gvfs-systemd-1.60.1-r0
+gvfs-goa-volume-monitor.service|user|/usr/lib/systemd/user/gvfs-goa-volume-monitor.service|gvfs-systemd-1.60.1-r0
+gvfs-gphoto2-volume-monitor.service|user|/usr/lib/systemd/user/gvfs-gphoto2-volume-monitor.service|gvfs-systemd-1.60.1-r0
+gvfs-metadata.service|user|/usr/lib/systemd/user/gvfs-metadata.service|gvfs-systemd-1.60.1-r0
+gvfs-mtp-volume-monitor.service|user|/usr/lib/systemd/user/gvfs-mtp-volume-monitor.service|gvfs-systemd-1.60.1-r0
+gvfs-udisks2-volume-monitor.service|user|/usr/lib/systemd/user/gvfs-udisks2-volume-monitor.service|gvfs-systemd-1.60.1-r0
+localsearch-3.service|user|/usr/lib/systemd/user/localsearch-3.service|localsearch-systemd-3.11.1-r0
+mmsd-tng.service|user|/usr/lib/systemd/user/mmsd-tng.service|mmsd-tng-systemd-2.6.4-r25
+org.gnome.SettingsDaemon.A11ySettings.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.A11ySettings.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Color.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Color.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Datetime.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Datetime.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Housekeeping.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Housekeeping.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Keyboard.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Keyboard.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.MediaKeys.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.MediaKeys.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Power.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Power.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.PrintNotifications.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.PrintNotifications.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Rfkill.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Rfkill.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.ScreensaverProxy.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.ScreensaverProxy.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Sharing.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sharing.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Smartcard.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Smartcard.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Sound.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sound.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.UsbProtection.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.UsbProtection.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.SettingsDaemon.Wwan.service|user|/usr/lib/systemd/user/org.gnome.SettingsDaemon.Wwan.service|gnome-settings-daemon-mobile-systemd-999948.0-r1
+org.gnome.Shell@user.service|user|/usr/lib/systemd/user/org.gnome.Shell@.service|gnome-shell-mobile-999948.0-r3
+pipewire.service|user|/usr/lib/systemd/user/pipewire.service|pipewire-systemd-1.6.8-r4
+sm.puri.Chatty-daemon.service|user|/usr/lib/systemd/user/sm.puri.Chatty-daemon.service|chatty-systemd-0.8.9-r9
+wireplumber.service|user|/usr/lib/systemd/user/wireplumber.service|wireplumber-systemd-0.5.15-r0
+xdg-desktop-portal-gnome.service|user|/usr/lib/systemd/user/xdg-desktop-portal-gnome.service|xdg-desktop-portal-gnome-systemd-50.0-r0
+xdg-desktop-portal-gtk.service|user|/usr/lib/systemd/user/xdg-desktop-portal-gtk.service|xdg-desktop-portal-gtk-systemd-1.15.3-r1
+xdg-desktop-portal.service|user|/usr/lib/systemd/user/xdg-desktop-portal.service|xdg-desktop-portal-systemd-1.21.2-r0
+xdg-document-portal.service|user|/usr/lib/systemd/user/xdg-document-portal.service|xdg-desktop-portal-systemd-1.21.2-r0
+xdg-permission-store.service|user|/usr/lib/systemd/user/xdg-permission-store.service|xdg-desktop-portal-systemd-1.21.2-r0
+-- enabled unit files (system)
+  alsa-restore.service
+  alsa-state.service
+  apk-polkit-server.service
+  avahi-daemon.service
+  bluetooth.service
+  dbus-broker.service
+  eg25-manager.service
+  gdm.service
+  getty@.service
+  hkdm.service
+  ModemManager.service
+  NetworkManager-dispatcher.service
+  NetworkManager-wait-online.service
+  NetworkManager.service
+  nftables.service
+  postmarketos-zram-swap.service
+  rtkit-daemon.service
+  sleep-inhibitor.service
+  systemd-boot-clear-sysfail.service
+  systemd-boot-update.service
+  systemd-confext.service
+  systemd-oomd.service
+  systemd-pstore.service
+  systemd-sysext.service
+  systemd-time-wait-sync.service
+  systemd-timesyncd.service
+  systemd-tpm2-clear.service
+  tuned-ppd.service
+  tuned.service
+  udisks2.service
+  wpa_supplicant.service
+  avahi-daemon.socket
+  systemd-mountfsd.socket
+  systemd-nsresourced.socket
+  systemd-oomd.socket
+  systemd-report-basic.socket
+  systemd-report-cgroup.socket
+  machines.target
+  reboot.target
+  remote-cryptsetup.target
+  remote-fs.target
+  remote-integritysetup.target
+  remote-veritysetup.target

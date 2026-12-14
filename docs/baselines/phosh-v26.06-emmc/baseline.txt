@@ -1,0 +1,255 @@
+
+===== META
+Fri Dec 11 13:07:04 UTC 2026
+ 13:07:04 up 13 min,  0 users,  load average: 0.28, 1.38, 1.25
+788.94 3588.33
+PRETTY_NAME="postmarketOS v26.06"
+7.0.0
+screen_brightness=15/51
+root_dev=/dev/mmcblk2p2
+
+===== BOOT
+Startup finished in 4.702s (kernel) + 2min 19.460s (userspace) = 2min 24.163s 
+graphical.target reached after 13.085s in userspace.
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @13.085s
+└─multi-user.target @13.084s
+  └─sshd.service @1min 46.389s
+    └─sshdgenkeys.service @1min 45.235s +1.129s
+      └─basic.target @8.595s
+        └─dbus-broker.service @8.297s +145ms
+          └─dbus.socket @8.280s +151us
+            └─sysinit.target @8.279s
+              └─systemd-firstboot.service @7.506s +742ms
+                └─systemd-vconsole-setup.service @7.984s +75ms
+                  └─systemd-journald.socket @2.758s +138us
+                    └─-.mount @2.708s
+                      └─-.slice @2.707s
+units_active=183
+services_running=30
+user_services_running=55
+  sys  accounts-daemon.service
+  sys  apk-polkit-server.service
+  sys  avahi-daemon.service
+  sys  bluetooth.service
+  sys  dbus-:1.3-org.freedesktop.fwupd@0.service
+  sys  dbus-broker.service
+  sys  flatpak-system-helper.service
+  sys  greetd.service
+  sys  hkdm.service
+  sys  iio-sensor-proxy.service
+  sys  ModemManager.service
+  sys  NetworkManager.service
+  sys  polkit.service
+  sys  rtkit-daemon.service
+  sys  serial-getty@ttyS2.service
+  sys  sleep-inhibitor.service
+  sys  sshd.service
+  sys  systemd-journald.service
+  sys  systemd-logind.service
+  sys  systemd-nsresourced.service
+  sys  systemd-oomd.service
+  sys  systemd-timedated.service
+  sys  systemd-timesyncd.service
+  sys  systemd-udevd.service
+  sys  tuned-ppd.service
+  sys  tuned.service
+  sys  udisks2.service
+  sys  upower.service
+  sys  user@10000.service
+  sys  wpa_supplicant.service
+  user at-spi-dbus-bus.service
+  user calls-daemon.service
+  user cellbroadcastd.service
+  user dbus-:1.4-mobi.phosh.MobileSettings@0.service
+  user dbus-:1.4-org.bluez.obex@0.service
+  user dbus-:1.4-org.gnome.clocks@0.service
+  user dbus-:1.4-org.gnome.Identity@0.service
+  user dbus-:1.4-org.gnome.Maps@0.service
+  user dbus-:1.4-org.gnome.OnlineAccounts@0.service
+  user dbus-:1.4-org.mobian_project.CallAudio@0.service
+  user dbus-:1.4-org.sigxcpu.Feedback@0.service
+  user dbus-broker.service
+  user dconf.service
+  user evolution-addressbook-factory.service
+  user evolution-source-registry.service
+  user gnome-keyring-daemon.service
+  user gnome-session-manager@phosh.service
+  user gnome-session-monitor.service
+  user gnome-software.service
+  user gvfs-afc-volume-monitor.service
+  user gvfs-daemon.service
+  user gvfs-goa-volume-monitor.service
+  user gvfs-gphoto2-volume-monitor.service
+  user gvfs-metadata.service
+  user gvfs-mtp-volume-monitor.service
+  user gvfs-udisks2-volume-monitor.service
+  user mmsd-tng.service
+  user mobi.phosh.OSK.service
+  user mobi.phosh.Shell.service
+  user org.gnome.SettingsDaemon.A11ySettings.service
+  user org.gnome.SettingsDaemon.Color.service
+  user org.gnome.SettingsDaemon.Datetime.service
+  user org.gnome.SettingsDaemon.Housekeeping.service
+  user org.gnome.SettingsDaemon.Keyboard.service
+  user org.gnome.SettingsDaemon.MediaKeys.service
+  user org.gnome.SettingsDaemon.Power.service
+  user org.gnome.SettingsDaemon.PrintNotifications.service
+  user org.gnome.SettingsDaemon.Rfkill.service
+  user org.gnome.SettingsDaemon.ScreensaverProxy.service
+  user org.gnome.SettingsDaemon.Sharing.service
+  user org.gnome.SettingsDaemon.Smartcard.service
+  user org.gnome.SettingsDaemon.Sound.service
+  user org.gnome.SettingsDaemon.UsbProtection.service
+  user org.gnome.SettingsDaemon.Wwan.service
+  user pipewire.service
+  user sm.puri.Chatty-daemon.service
+  user udiskie.service
+  user wireplumber.service
+  user xdg-desktop-portal-gtk.service
+  user xdg-desktop-portal-phosh.service
+  user xdg-desktop-portal-phrosh.service
+  user xdg-desktop-portal-wlr.service
+  user xdg-desktop-portal.service
+  user xdg-document-portal.service
+  user xdg-permission-store.service
+
+===== PACKAGES_DISK
+packages=1153
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mmcblk2p2          111.2G      2.3G    103.2G   2% /
+/dev/mmcblk2p1          486.0M     48.4M    437.7M  10% /boot
+1.9G	/usr
+
+===== MEMORY
+MemTotal:        3946140 kB
+MemFree:          858404 kB
+MemAvailable:    1820548 kB
+Buffers:           66492 kB
+Cached:          1376672 kB
+SwapTotal:       5919740 kB
+SwapFree:        5919740 kB
+AnonPages:       1236848 kB
+Shmem:            255376 kB
+Slab:             175840 kB
+KernelStack:        9920 kB
+PageTables:        17884 kB
+SecPageTables:       760 kB
+processes=265 threads=3/617
+-- top 30 processes by RSS (kB): pid rss pss? name
+627092 6848 org.gnome.Maps
+230540 5929 gnome-software
+181464 2548 phosh
+179392 7059 phosh-mobile-se
+136688 3917 gnome-calls
+133564 6735 gnome-clocks
+124524 2462 phoc
+121780 6605 gnome-calculato
+109884 2984 chatty
+79744 3996 xdg-desktop-por
+69524 2882 goa-daemon
+68884 2925 phosh-osk-stevi
+63604 4071 wireplumber
+55132 2972 udiskie
+53236 2518 udiskie
+33712 653 tuned
+33640 4163 evolution-addre
+31324 4129 evolution-sourc
+30708 751 tuned-ppd
+28564 5963 fwupd
+27460 4164 obexd
+25216 3322 xdg-desktop-por
+22768 553 sleep-inhibitor
+19068 5121 sleep-inhibitor
+18152 2430 mmsdtng
+17752 621 ModemManager
+17216 540 NetworkManager
+17068 318 systemd-journal
+15560 2583 pulseaudio
+14168 2944 gsd-media-keys
+-- total RSS of all user-owned processes (kB, double-counts shared)
+2754172
+
+===== CPU_IDLE_60s
+cpu_busy_pct=1.48  (of all 6 cores)
+context_switches_per_s=409  interrupts_per_s=643
+-- processes using CPU during the 60 s (ticks, 100/s)
+18 386 systemd-oomd
+10 92 sugov:0
+10 66 khugepaged
+5 7861 sh
+5 769 upowerd
+4 93 sugov:4
+4 653 tuned
+3 70 kworker/u26:2-thermal_events
+3 553 sleep-inhibitor
+3 540 NetworkManager
+3 1 systemd
+2 7518 kworker/0:2-events
+2 6182 kworker/u24:1-rk818-bat-monitor-wq
+2 539 dbus-broker
+2 5121 sleep-inhibitor
+2 497 kworker/u27:2-brcmf_wq/mmc0:0001:1
+2 15 rcu_preempt
+1 7608 kworker/3:2-events
+1 751 tuned-ppd
+1 6735 gnome-clocks
+some avg10=0.54 avg60=0.32 avg300=1.16 total=26400529
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=358
+full avg10=0.00 avg60=0.00 avg300=0.00 total=137
+some avg10=0.00 avg60=0.19 avg300=0.17 total=4887278
+full avg10=0.00 avg60=0.19 avg300=0.14 total=3726967
+
+===== FREQ_THERMAL
+policy0 cur=816000
+policy4 cur=816000
+gpu cur=200000000
+  600000000:        71       108        60        17         0     57618
+Total transition : 703
+rk818-battery=20000
+cpu-thermal=50555
+gpu-thermal=50000
+cpufreq-cpu0 0/3
+cpufreq-cpu4 0/6
+devfreq-ff9a0000.gpu 0/4
+-- cpu time in each frequency since boot (policy4 = big cores, 10ms units)
+408000 0
+600000 0
+816000 55631
+1008000 2577
+1200000 4812
+1416000 5763
+1500000 18134
+408000 0
+600000 62108
+816000 6724
+1008000 18087
+
+===== POWER
+status=Charging
+capacity=46
+voltage_now=4183000
+current_now=1364000
+charge_full=2916000
+charge_full_design=3000000
+note: current_now is battery current; while charging it is not the system's power use
+rk818-battery online=1
+rk818-usb online=
+tcpm-source-psy-4-0022 online=1
+
+===== GRAPHICS_SESSION
+XDG_SESSION_TYPE=tty
+bus
+pipewire-0
+pipewire-0-manager
+pipewire-0-manager.lock
+pipewire-0.lock
+pulse
+wayland-0
+wayland-0.lock
+phoc pid=2462 threads=8 rss_kB=124524 fds=107
+phosh pid=2548 threads=8 rss_kB=181464 fds=29
+processes_mapping_gpu=7

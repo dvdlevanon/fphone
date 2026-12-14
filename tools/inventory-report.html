@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  --bg: #fafaf9; --panel: #ffffff; --ink: #1c1917; --muted: #78716c; --line: #e7e5e4; --hover: #f5f5f4;
+  --accent: #2563eb;
+  --l-kernel: #64748b; --l-systemd: #2563eb; --l-nura: #16a34a; --l-nurasd: #0d9488; --l-alpine: #d97706;
+  --l-fphone: #9333ea; --l-initramfs: #ea580c; --l-unknown: #a8a29e;
+  --v-keep: #16a34a; --v-later: #2563eb; --v-remove: #dc2626; --v-review: #d97706; --v-kernel: #64748b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0c0a09; --panel: #1c1917; --ink: #e7e5e4; --muted: #a8a29e; --line: #292524; --hover: #24201e; --accent: #60a5fa; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 28px 12px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 5; }
+h1 { margin: 0 0 4px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.meta b { color: var(--ink); font-weight: 550; }
+nav { display: flex; gap: 2px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+nav button { border: 0; background: none; color: var(--muted); font: inherit; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+nav button:hover { background: var(--hover); color: var(--ink); }
+nav button.on { background: var(--ink); color: var(--panel); }
+nav .count { opacity: .65; font-size: 12px; margin-left: 4px; }
+#q { margin-left: auto; width: 260px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
+main { padding: 18px 28px 60px; max-width: 1500px; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 2px 10px 2px 8px; font: inherit; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip.off { opacity: .4; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+label.tog { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13px; }
+th { text-align: left; font-weight: 550; color: var(--muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 0; background: var(--panel); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.sorted::after { content: " ▾"; } th.sorted.asc::after { content: " ▴"; }
+td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr.row { cursor: pointer; } tr.row:hover td { background: var(--hover); }
+tr.detail td { background: var(--hover); padding: 10px 14px 14px; }
+.detail dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 14px; margin: 0; }
+.detail dt { color: var(--muted); } .detail dd { margin: 0; word-break: break-word; }
+code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+.muted { color: var(--muted); }
+.tag { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12.5px; }
+.v { font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 4px; color: #fff; white-space: nowrap; }
+.indent { display: inline-block; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.card .big { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.card .lbl { color: var(--muted); font-size: 12.5px; }
+.card .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+h2 { font-size: 15px; margin: 26px 0 10px; font-weight: 650; }
+.stack { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--line); margin: 6px 0 8px; }
+.stack span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); }
+.legend b { color: var(--ink); font-weight: 550; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } #q { width: 100%; margin-left: 0; } }
+.finding { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; }
+.finding b { display: block; margin-bottom: 2px; }
+.note { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+  <nav id="tabs"><input id="q" type="search" placeholder="Search this tab…" autocomplete="off"></nav>
+</header>
+<main id="view"></main>
+
+<script>
+const D = /*__DATA__*/null;
+
+const LAYERS = {
+  "kernel": "--l-kernel", "systemd": "--l-systemd", "Nura": "--l-nura", "Nura (systemd rebuild)": "--l-nurasd",
+  "Nura initramfs": "--l-initramfs", "Alpine": "--l-alpine", "F-Phone": "--l-fphone", "unknown": "--l-unknown",
+};
+const VERDICTS = { keep: "--v-keep", later: "--v-later", review: "--v-review", remove: "--v-remove", kernel: "--v-kernel" };
+const VTEXT = { keep: "keep", later: "later", review: "review", remove: "remove", kernel: "kernel" };
+const css = v => `var(${v})`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kb = n => n >= 1024 ? (n / 1024).toFixed(n >= 10240 ? 0 : 1) + " MB" : n + " kB";
+const bytes = n => n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + " MB" : (n / 1024).toFixed(0) + " kB";
+const layerTag = l => l ? `<span class="tag"><span class="dot" style="background:${css(LAYERS[l] || "--l-unknown")}"></span>${esc(l)}</span>` : "";
+const vTag = v => v ? `<span class="v" style="background:${css(VERDICTS[v] || "--l-unknown")}">${esc(VTEXT[v] || v)}</span>` : "";
+
+// ---------- state
+const S = {
+  tab: location.hash.slice(1) || "overview", q: "",
+  layers: new Set(Object.keys(LAYERS)), verdicts: new Set([...Object.keys(VERDICTS), ""]),
+  hideKthreads: true, tree: true, activeOnly: true, types: new Set(["service", "socket", "timer", "path", "swap"]),
+  sort: {}, open: new Set(),
+};
+
+// ---------- header
+document.getElementById("title").textContent = `F-Phone inventory: ${D.image}`;
+const m = D.meta;
+document.getElementById("meta").innerHTML = [
+  ["snapshot", m.date], ["OS", m.os], ["kernel", m.kernel], ["host", m.hostname],
+  ["uptime", Math.round(m.uptime_s / 60) + " min"],
+  ["RAM", `${kb(m.mem_total_kb - m.mem_avail_kb)} used of ${kb(+m.mem_total_kb)}`],
+].map(([k, v]) => `<span>${k} <b>${esc(v)}</b></span>`).join("");
+
+const userProcs = D.procs.filter(p => !p.kthread);
+const kthreads = D.procs.filter(p => p.kthread);
+const running = D.units.filter(u => u.type === "service" && u.sub === "running");
+const TABS = [
+  ["overview", "Overview", ""], ["procs", "Processes", D.procs.length], ["units", "Services & units", D.units.length],
+  ["pkgs", "Packages", D.pkgs.length], ["modules", "Kernel modules", D.modules.length],
+];
+const tabsEl = document.getElementById("tabs");
+TABS.forEach(([id, name, n]) => {
+  const b = document.createElement("button");
+  b.dataset.tab = id;
+  b.innerHTML = `${name}${n !== "" ? `<span class="count">${n}</span>` : ""}`;
+  b.onclick = () => { S.tab = id; S.q = ""; qEl.value = ""; S.open.clear(); location.hash = id; render(); };
+  tabsEl.insertBefore(b, tabsEl.lastElementChild);
+});
+const qEl = document.getElementById("q");
+qEl.oninput = () => { S.q = qEl.value.toLowerCase(); render(); };
+window.onhashchange = () => { const t = location.hash.slice(1); if (t && t !== S.tab) { S.tab = t; render(); } };
+
+// ---------- helpers
+function matches(obj, fields) {
+  if (!S.q) return true;
+  return fields.some(f => String(obj[f] ?? "").toLowerCase().includes(S.q));
+}
+function sortRows(rows, key, cols) {
+  const s = S.sort[key];
+  if (!s) return rows;
+  const col = cols.find(c => c.k === s.k);
+  const get = col.sortv || (r => r[col.k]);
+  return [...rows].sort((a, b) => {
+    const x = get(a), y = get(b);
+    const c = typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""), undefined, { numeric: true });
+    return s.asc ? c : -c;
+  });
+}
+function chipRow(label, dict, set, counts) {
+  return `<span>${label}</span><div class="chips">${Object.keys(dict).filter(k => !counts || counts[k]).map(k =>
+    `<button class="chip ${set.has(k) ? "" : "off"}" data-set="${label}" data-k="${esc(k)}"><span class="dot" style="background:${css(dict[k])}"></span>${esc(VTEXT[k] || k)}${counts ? ` <span class="muted">${counts[k]}</span>` : ""}</button>`).join("")}</div>`;
+}
+function countBy(rows, f) { const c = {}; rows.forEach(r => { c[r[f]] = (c[r[f]] || 0) + 1; }); return c; }
+function table(key, cols, rows, detail) {
+  rows = sortRows(rows, key, cols);
+  if (!rows.length) return `<div class="empty">Nothing matches.</div>`;
+  const s = S.sort[key] || {};
+  const head = cols.map(c => `<th class="${c.num ? "num" : ""} ${s.k === c.k ? "sorted" + (s.asc ? " asc" : "") : ""}" data-sort="${key}" data-k="${c.k}">${c.h}</th>`).join("");
+  const body = rows.map(r => {
+    const id = key + ":" + (r.pid ?? r.unit ?? r.name);
+    const tr = `<tr class="row" data-open="${esc(id)}">${cols.map(c => `<td class="${c.num ? "num" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`;
+    return tr + (S.open.has(id) ? `<tr class="detail"><td colspan="${cols.length}"><div class="detail">${detail(r)}</div></td></tr>` : "");
+  }).join("");
+  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function dl(pairs) {
+  return `<dl>${pairs.filter(([, v]) => v !== "" && v != null).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`;
+}
+const judgement = r => r.verdict ? [["verdict", `${vTag(r.verdict)} <span class="muted">(Claude's judgement)</span>`], ["why", esc(r.why)]] : [];
+
+// ---------- views
+function overview() {
+  const rssBy = {}; userProcs.forEach(p => { rssBy[p.layer] = (rssBy[p.layer] || 0) + p.rss_kb; });
+  const sizeBy = {}; D.pkgs.forEach(p => { sizeBy[p.layer] = (sizeBy[p.layer] || 0) + p.size; });
+  const totRss = Object.values(rssBy).reduce((a, b) => a + b, 0);
+  const totSize = Object.values(sizeBy).reduce((a, b) => a + b, 0);
+  const stack = (by, tot, fmt) => {
+    const ks = Object.keys(by).sort((a, b) => by[b] - by[a]);
+    return `<div class="stack">${ks.map(k => `<span style="width:${100 * by[k] / tot}%;background:${css(LAYERS[k] || "--l-unknown")}" title="${esc(k)}: ${fmt(by[k])}"></span>`).join("")}</div>
+      <div class="legend">${ks.map(k => `<span>${layerTag(k)} <b>${fmt(by[k])}</b></span>`).join("")}</div>`;
+  };
+  const vcount = countBy(running, "verdict");
+  const card = (big, lbl, sub) => `<div class="card"><div class="big">${big}</div><div class="lbl">${lbl}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+  const cpuTop = [...userProcs].sort((a, b) => b.cpu_s - a.cpu_s).slice(0, 6);
+  const rssTop = [...userProcs].sort((a, b) => b.rss_kb - a.rss_kb).slice(0, 6);
+  const mini = (rows, f) => `<table><tbody>${rows.map(p => `<tr><td>${esc(p.comm)} <span class="muted">${p.pid}</span></td><td>${layerTag(p.layer)}</td><td class="num">${f(p)}</td></tr>`).join("")}</tbody></table>`;
+  return `
+  <div class="cards">
+    ${card(userProcs.length, "user-space processes", `${kb(totRss)} RSS summed (shared memory counted more than once)`)}
+    ${card(kthreads.length, "kernel threads", `${kthreads.filter(p => p.group === "kworker").length} of them kworkers`)}
+    ${card(running.length, "running services", Object.keys(VERDICTS).filter(v => vcount[v]).map(v => `${vcount[v]} ${v}`).join(" · "))}
+    ${card(D.pkgs.length, "packages", `${bytes(totSize)} installed`)}
+    ${card(D.modules.length, "kernel modules loaded", "")}
+  </div>
+  <h2>Findings</h2>
+  ${D.findings.map(f => `<div class="finding"><b>${esc(f.title)}</b>${esc(f.text)}</div>`).join("")}
+  <div class="two">
+    <div><h2>Process memory (RSS) by layer</h2>${stack(rssBy, totRss, kb)}</div>
+    <div><h2>Disk (installed size) by layer</h2>${stack(sizeBy, totSize, bytes)}</div>
+  </div>
+  <div class="two">
+    <div><h2>Most CPU since boot</h2>${mini(cpuTop, p => p.cpu_s.toFixed(2) + " s")}</div>
+    <div><h2>Most memory (RSS)</h2>${mini(rssTop, p => kb(p.rss_kb))}</div>
+  </div>
+  <h2>Legend</h2>
+  <p class="note"><b>Layers</b>: kernel = Linux kernel threads/modules · systemd = systemd itself (built by Nura) ·
+  Nura = Nura's own packages (pmaports) · Nura (systemd rebuild) = Alpine package rebuilt by Nura with systemd support ·
+  Nura initramfs = left over from the early-boot startup system · Alpine = plain Alpine Linux package · F-Phone = ours (pkgs/).</p>
+  <p class="note"><b>Verdicts</b> are Claude's judgement, not measurements: ${Object.keys(VERDICTS).map(v => vTag(v)).join(" ")}.
+  ${esc(D.about.split("verdict:")[1] || "")}</p>`;
+}
+
+function procsView() {
+  let rows = D.procs.filter(p => (!S.hideKthreads || !p.kthread) && S.layers.has(p.layer) && S.verdicts.has(p.verdict || "")
+    && matches(p, ["comm", "cmd", "unit", "package", "user", "what", "pid", "layer"]));
+  const cols = [
+    { k: "pid", h: "PID", num: true, f: p => `<span class="mono">${p.pid}</span>` },
+    { k: "comm", h: "Name", f: p => `${S.tree && !S.sort.procs ? `<span class="indent" style="width:${p._depth * 14}px"></span>` : ""}<b>${esc(p.comm)}</b>` },
+    { k: "layer", h: "Layer", f: p => layerTag(p.layer) },
+    { k: "user", h: "User" },
+    { k: "rss_kb", h: "RSS", num: true, f: p => p.rss_kb ? kb(p.rss_kb) : `<span class="muted">–</span>` },
+    { k: "cpu_s", h: "CPU s", num: true, f: p => p.cpu_s ? p.cpu_s.toFixed(2) : `<span class="muted">0</span>` },
+    { k: "threads", h: "Thr", num: true },
+    { k: "unit", h: "systemd unit", f: p => `<span class="mono muted">${esc(p.unit)}</span>` },
+    { k: "package", h: "Package", f: p => `<span class="mono">${esc(p.package)}</span>` },
+    { k: "verdict", h: "Verdict", f: p => vTag(p.verdict) },
+  ];
+  if (S.tree && !S.sort.procs) {
+    const byPid = new Map(D.procs.map(p => [p.pid, p])), kids = new Map();
+    D.procs.forEach(p => { if (!kids.has(p.ppid)) kids.set(p.ppid, []); kids.get(p.ppid).push(p); });
+    const keep = new Set(rows.map(r => r.pid)), out = [];
+    const walk = (p, d) => { if (keep.has(p.pid)) { p._depth = d; out.push(p); } (kids.get(p.pid) || []).sort((a, b) => a.pid - b.pid).forEach(c => walk(c, keep.has(p.pid) ? d + 1 : d)); };
+    D.procs.filter(p => !byPid.has(p.ppid)).sort((a, b) => a.pid - b.pid).forEach(p => walk(p, 0));
+    rows = out;
+  }
+  const counts = countBy(D.procs.filter(p => !S.hideKthreads || !p.kthread), "layer");
+  return `<div class="bar">${chipRow("Layer", LAYERS, S.layers, counts)}</div>
+    <div class="bar">${chipRow("Verdict", VERDICTS, S.verdicts, null)}
+      <label class="tog"><input type="checkbox" data-flag="hideKthreads" ${S.hideKthreads ? "checked" : ""}> hide kernel threads (${kthreads.length})</label>
+      <label class="tog"><input type="checkbox" data-flag="tree" ${S.tree ? "checked" : ""}> tree (parent → child)</label>
+      <span class="muted">${rows.length} shown · click a row for details · click a header to sort${S.sort.procs ? ` (<a href="#" data-unsort="procs">unsort</a>)` : ""}</span></div>
+    ${table("procs", cols, rows, p => dl([
+      ["what", esc(p.what) || `<span class="muted">no note yet</span>`], ...judgement(p),
+      ["command", `<code>${esc(p.cmd) || "[kernel thread]"}</code>`], ["parent PID", p.ppid], ["state", p.state],
+      ["unit", `<code>${esc(p.unit)}</code>`], ["package", p.package ? `<code>${esc(p.package)}</code> ${esc((D.pkgs.find(x => x.name === p.package) || {}).desc || "")}` : ""],
+    ]))}`;
+}
+
+function unitsView() {
+  const types = [...new Set(D.units.map(u => u.type))].sort();
+  const rows = D.units.filter(u => S.types.has(u.type) && (!S.activeOnly || u.active === "active" || u.active === "failed")
+    && S.layers.has(u.layer) && S.verdicts.has(u.verdict || "") && matches(u, ["unit", "desc", "package", "what", "exec", "layer"]));
+  const cols = [
+    { k: "unit", h: "Unit", f: u => `<b class="mono">${esc(u.unit)}</b>` },
+    { k: "sub", h: "State", f: u => `${esc(u.active)}<span class="muted"> / ${esc(u.sub)}</span>` },
+    { k: "enabled", h: "Enabled", f: u => `<span class="muted">${esc(u.enabled)}</span>` },
+    { k: "layer", h: "Layer", f: u => layerTag(u.layer) },
+    { k: "package", h: "Package", f: u => `<span class="mono">${esc(u.package)}</span>` },
+    { k: "verdict", h: "Verdict", f: u => vTag(u.verdict) },
+    { k: "desc", h: "Description", f: u => `<span class="muted">${esc(u.desc)}</span>` },
+  ];
+  const tchips = `<span>Type</span><div class="chips">${types.map(t => `<button class="chip ${S.types.has(t) ? "" : "off"}" data-type="${t}">${t} <span class="muted">${D.units.filter(u => u.type === t).length}</span></button>`).join("")}</div>`;
+  return `<div class="bar">${tchips}<label class="tog"><input type="checkbox" data-flag="activeOnly" ${S.activeOnly ? "checked" : ""}> active only</label></div>
+    <div class="bar">${chipRow("Layer", LAYERS, S.layers, countBy(D.units, "layer"))}</div>
+    <div class="bar">${chipRow("Verdict", VERDICTS, S.verdicts, null)}<span class="muted">${rows.length} shown</span></div>
+    <p class="note">Sockets and paths that are "listening"/"waiting" have no process: systemd starts the service only when something connects. "exited" = one-shot that ran at boot and finished.</p>
+    ${table("units", cols, rows, u => dl([
+      ["what", esc(u.what) + (u.generic_note ? ` <span class="muted">(generic note)</span>` : "") || `<span class="muted">no note yet</span>`], ...judgement(u),
+      ["runs", `<code>${esc(u.exec)}</code>`], ["unit file", `<code>${esc(u.fragment)}</code>`],
+      ["package", u.package ? `<code>${esc(u.package)}</code> ${esc((D.pkgs.find(x => x.name === u.package) || {}).desc || "")}` : ""],
+      ["processes", D.procs.filter(p => p.unit === u.unit).map(p => `${esc(p.comm)} <span class="muted">${p.pid}, ${kb(p.rss_kb)}</span>`).join(" · ")],
+    ]))}`;
+}
+
+function pkgsView() {
+  const rows = D.pkgs.filter(p => S.layers.has(p.layer) && matches(p, ["name", "desc", "origin", "layer", "version"]));
+  const tot = rows.reduce((a, p) => a + p.size, 0);
+  const cols = [
+    { k: "name", h: "Package", f: p => `<b class="mono">${esc(p.name)}</b>${p.explicit ? ` <span class="muted" title="listed in /etc/apk/world: requested directly">★</span>` : ""}` },
+    { k: "version", h: "Version", f: p => `<span class="mono muted">${esc(p.version)}</span>` },
+    { k: "layer", h: "Layer", f: p => layerTag(p.layer) },
+    { k: "size", h: "Size", num: true, f: p => bytes(p.size) },
+    { k: "desc", h: "Description", f: p => `<span class="muted">${esc(p.desc)}</span>` },
+  ];
+  if (!S.sort.pkgs) S.sort.pkgs = { k: "size", asc: false };
+  return `<div class="bar">${chipRow("Layer", LAYERS, S.layers, countBy(D.pkgs, "layer"))}</div>
+    <p class="note">${rows.length} packages, ${bytes(tot)} installed. ★ = requested directly (/etc/apk/world); everything else is a dependency.
+    Why a package is installed: <code>tools/apk-why.py</code> (scratch script, ask Claude).</p>
+    ${table("pkgs", cols, rows, p => dl([["origin (source package)", `<code>${esc(p.origin)}</code>`], ["description", esc(p.desc)],
+      ["used by processes", D.procs.filter(x => x.package === p.name).map(x => esc(x.comm)).join(", ")],
+      ["used by units", D.units.filter(u => u.package === p.name).map(u => esc(u.unit)).join(", ")]]))}`;
+}
+
+function modulesView() {
+  const rows = D.modules.filter(md => matches(md, ["name", "what", "used_by", "area"]));
+  const cols = [
+    { k: "name", h: "Module", f: md => `<b class="mono">${esc(md.name)}</b>` },
+    { k: "area", h: "Area", f: md => esc(md.area) },
+    { k: "what", h: "What it is", f: md => esc(md.what.includes(":") ? md.what.split(":").slice(1).join(":").trim() : md.what) },
+    { k: "size", h: "Size", num: true, f: md => bytes(md.size) },
+    { k: "refs", h: "Refs", num: true },
+    { k: "used_by", h: "Used by", f: md => `<span class="mono muted">${esc(md.used_by)}</span>` },
+  ];
+  const areas = countBy(D.modules.filter(md => md.area), "area");
+  return `<p class="note">Kernel drivers loaded as modules (built-in drivers don't appear here). Annotations are Claude's.
+    By area: ${Object.entries(areas).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${esc(a)} ${n}`).join(" · ")}.</p>
+    ${table("modules", cols, rows, md => dl([["what", esc(md.what) || "no note"], ["used by", `<code>${esc(md.used_by)}</code>`]]))}`;
+}
+
+const VIEWS = { overview, procs: procsView, units: unitsView, pkgs: pkgsView, modules: modulesView };
+const view = document.getElementById("view");
+function render() {
+  if (!VIEWS[S.tab]) S.tab = "overview";
+  tabsEl.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
+  qEl.style.visibility = S.tab === "overview" ? "hidden" : "visible";
+  view.innerHTML = VIEWS[S.tab]();
+}
+view.addEventListener("click", e => {
+  const t = e.target.closest("[data-sort],[data-open],[data-set],[data-type],[data-unsort]");
+  if (!t) return;
+  if (t.dataset.unsort) { e.preventDefault(); delete S.sort[t.dataset.unsort]; }
+  else if (t.dataset.sort) {
+    const s = S.sort[t.dataset.sort];
+    S.sort[t.dataset.sort] = s && s.k === t.dataset.k ? { k: s.k, asc: !s.asc } : { k: t.dataset.k, asc: false };
+  } else if (t.dataset.open) { S.open.has(t.dataset.open) ? S.open.delete(t.dataset.open) : S.open.add(t.dataset.open); }
+  else if (t.dataset.set) {
+    const set = t.dataset.set === "Layer" ? S.layers : S.verdicts, k = t.dataset.k;
+    if (e.altKey || e.metaKey) { set.clear(); set.add(k); if (set === S.verdicts) {} }
+    else set.has(k) ? set.delete(k) : set.add(k);
+  } else if (t.dataset.type) { S.types.has(t.dataset.type) ? S.types.delete(t.dataset.type) : S.types.add(t.dataset.type); }
+  render();
+});
+view.addEventListener("change", e => { if (e.target.dataset.flag) { S[e.target.dataset.flag] = e.target.checked; render(); } });
+render();
+</script>
+</body>
+</html>

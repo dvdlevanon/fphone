@@ -1,0 +1,5 @@
+Sun Dec 13 21:04:39 UTC 2026
+Discharging 96% 4008 mV -433 mA temp=20C
+Dec 13 21:03:41 pine64-pinephonepro kernel: rk818-bat: changed: dsoc=96, rsoc=95, v=4052, ov=4257 c=-454, cap=2582, f=2708, st=charge off, hotdie=0
+active
+s2idle [deep]

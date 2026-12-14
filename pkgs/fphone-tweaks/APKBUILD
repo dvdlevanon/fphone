@@ -1,0 +1,17 @@
+# F-Phone base tweaks on top of Nura. Each tweak: what + why.
+pkgname=fphone-tweaks
+pkgver=1
+pkgrel=0
+pkgdesc="F-Phone tweaks on top of Nura"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT"
+options="!check"
+
+package() {
+	_sys="$pkgdir"/etc/systemd/system
+	install -d "$_sys"
+	# sleep-inhibitor: Python daemon (22 MB RSS, largest process on bare console),
+	# blocks suspend while an SSH session is open -> would falsify power tests. Masked.
+	ln -s /dev/null "$_sys"/sleep-inhibitor.service
+}

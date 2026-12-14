@@ -1,0 +1,463 @@
+
+===== META
+Fri Dec 11 13:30:00 UTC 2026
+ 13:30:00 up 9 min,  0 users,  load average: 1.77, 2.03, 1.16
+541.01 2385.62
+PRETTY_NAME="postmarketOS v26.06"
+7.0.0
+screen_brightness=17/51
+root_dev=/dev/mmcblk2p2
+
+===== BOOT
+Startup finished in 4.839s (kernel) + 7min 55.475s (userspace) = 8min 315ms 
+graphical.target reached after 12.624s in userspace.
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @12.624s
+└─multi-user.target @12.622s
+  └─eg25-manager.service @46.901s +168ms
+    └─basic.target @8.202s
+      └─dbus-broker.service @7.916s +140ms
+        └─dbus.socket @7.910s +145us
+          └─sysinit.target @7.909s
+            └─systemd-firstboot.service @7.144s +728ms
+              └─systemd-vconsole-setup.service @7.663s +25ms
+                └─systemd-journald.socket @2.794s +148us
+                  └─system.slice @2.730s
+                    └─-.slice @2.729s
+units_active=180
+services_running=27
+user_services_running=39
+  sys  avahi-daemon.service
+  sys  bluetooth.service
+  sys  dbus-broker.service
+  sys  flatpak-system-helper.service
+  sys  hkdm.service
+  sys  iio-sensor-proxy.service
+  sys  ModemManager.service
+  sys  NetworkManager.service
+  sys  plasma-mobile.service
+  sys  polkit.service
+  sys  rtkit-daemon.service
+  sys  serial-getty@ttyS2.service
+  sys  sleep-inhibitor.service
+  sys  sshd.service
+  sys  systemd-journald.service
+  sys  systemd-logind.service
+  sys  systemd-nsresourced.service
+  sys  systemd-oomd.service
+  sys  systemd-timedated.service
+  sys  systemd-timesyncd.service
+  sys  systemd-udevd.service
+  sys  tuned-ppd.service
+  sys  tuned.service
+  sys  udisks2.service
+  sys  upower.service
+  sys  user@10000.service
+  sys  wpa_supplicant.service
+  user app-geoclue\x2ddemo\x2dagent@autostart.service
+  user app-mpris\x2dproxy@autostart.service
+  user app-org.kde.discover.notifier@autostart.service
+  user app-org.kde.kclockd\x2dautostart@autostart.service
+  user app-org.kde.modem.daemon@autostart.service
+  user app-org.kde.qmlkonsole@24abe86ad7ae4878b45252d93d7c3b69.service
+  user app-org.kde.spacebar.daemon@autostart.service
+  user app-org.kde.telephony.daemon@autostart.service
+  user app-plasma\x2dsettings@a596cc13542646deb7942b19ee027f5e.service
+  user at-spi-dbus-bus.service
+  user dbus-:1.2-org.bluez.obex@0.service
+  user dbus-:1.2-org.freedesktop.impl.portal.desktop.kwallet@0.service
+  user dbus-:1.2-org.gnome.Identity@0.service
+  user dbus-:1.2-org.gnome.OnlineAccounts@0.service
+  user dbus-:1.2-org.kde.kwalletd6@0.service
+  user dbus-:1.2-org.mobian_project.CallAudio@0.service
+  user dbus-:1.2-org.sigxcpu.Feedback@0.service
+  user dbus-broker.service
+  user dconf.service
+  user drkonqi-coredump-pickup.service
+  user evolution-addressbook-factory.service
+  user evolution-source-registry.service
+  user kunifiedpush-distributor.service
+  user pipewire.service
+  user plasma-gmenudbusmenuproxy.service
+  user plasma-kactivitymanagerd.service
+  user plasma-kded6.service
+  user plasma-ksmserver.service
+  user plasma-kwin_wayland.service
+  user plasma-plasmashell.service
+  user plasma-polkit-agent.service
+  user plasma-powerdevil.service
+  user plasma-xdg-desktop-portal-kde.service
+  user plasma-xembedsniproxy.service
+  user wireplumber.service
+  user xdg-desktop-portal-gtk.service
+  user xdg-desktop-portal.service
+  user xdg-document-portal.service
+  user xdg-permission-store.service
+
+===== PACKAGES_DISK
+packages=1265
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mmcblk2p2          111.1G      2.9G    102.5G   3% /
+/dev/mmcblk2p1          486.0M     48.4M    437.7M  10% /boot
+2.8G	/usr
+
+===== MEMORY
+MemTotal:        3946140 kB
+MemFree:         1699368 kB
+MemAvailable:    2220800 kB
+Buffers:           60552 kB
+Cached:           981256 kB
+SwapTotal:       5919740 kB
+SwapFree:        5919740 kB
+AnonPages:        760312 kB
+Shmem:            327892 kB
+Slab:             233116 kB
+KernelStack:        7904 kB
+PageTables:        20936 kB
+SecPageTables:      1140 kB
+processes=238 threads=2/491
+-- top 30 processes by RSS (kB): pid rss pss? name
+343816 984 plasmashell
+243024 797 kwin_wayland
+220592 1975 plasma-settings
+178760 830 plasma-keyboard
+176840 1812 qmlkonsole
+144684 1020 polkit-kde-auth
+138788 943 kded6
+110624 1021 org_kde_powerde
+109880 1327 ksecretd
+107184 1176 DiscoverNotifie
+104464 1608 kwalletd6
+104460 1159 kclockd
+104136 1269 xdg-desktop-por
+103084 1017 kactivitymanage
+102892 938 ksmserver
+102120 1022 xembedsniproxy
+101780 1019 gmenudbusmenupr
+85904 760 startplasma-way
+84852 1165 spacebar-daemon
+78308 1166 kde-telephony-d
+74820 909 Xwayland
+69068 1369 goa-daemon
+67080 1170 kunifiedpush-di
+63128 826 wireplumber
+57964 791 kwin_wayland_wr
+34032 644 tuned
+32776 1371 evolution-addre
+30628 754 tuned-ppd
+30520 1361 evolution-sourc
+27132 1354 obexd
+-- total RSS of all user-owned processes (kB, double-counts shared)
+3368576
+
+===== CPU_IDLE_60s
+cpu_busy_pct=3.33  (of all 6 cores)
+context_switches_per_s=1837  interrupts_per_s=2819
+-- processes using CPU during the 60 s (ticks, 100/s)
+128 1975 plasma-settings
+120 984 plasmashell
+51 503 irq/85-inv_mpu
+47 94 sugov:4
+27 2697 sh
+23 554 polkitd
+16 543 NetworkManager
+14 388 systemd-oomd
+12 93 sugov:0
+10 542 dbus-broker
+7 558 sleep-inhibitor
+6 797 kwin_wayland
+6 1021 org_kde_powerde
+5 943 kded6
+5 761 upowerd
+5 564 wpa_supplicant
+4 644 tuned
+4 59 kworker/u27:0-brcmf_wq/mmc0:0001:1
+3 553 iio-sensor-prox
+3 15 rcu_preempt
+some avg10=0.81 avg60=1.24 avg300=3.85 total=39455757
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=0.00 avg60=0.00 avg300=0.00 total=29
+full avg10=0.00 avg60=0.00 avg300=0.00 total=29
+some avg10=0.00 avg60=0.26 avg300=0.19 total=3205861
+full avg10=0.00 avg60=0.26 avg300=0.18 total=2595727
+
+===== FREQ_THERMAL
+policy0 cur=816000
+policy4 cur=1008000
+gpu cur=200000000
+  600000000:        76        42        75        72         0    290013
+Total transition : 681
+rk818-battery=20000
+cpu-thermal=53888
+gpu-thermal=53333
+cpufreq-cpu0 0/3
+cpufreq-cpu4 0/6
+devfreq-ff9a0000.gpu 0/4
+-- cpu time in each frequency since boot (policy4 = big cores, 10ms units)
+408000 0
+600000 0
+816000 48777
+1008000 1051
+1200000 830
+1416000 830
+1500000 10908
+408000 0
+600000 43987
+816000 7493
+1008000 10916
+
+===== POWER
+status=Charging
+capacity=57
+voltage_now=4186000
+current_now=1268000
+charge_full=2916000
+charge_full_design=3000000
+note: current_now is battery current; while charging it is not the system's power use
+rk818-battery online=1
+rk818-usb online=
+tcpm-source-psy-4-0022 online=1
+
+===== GRAPHICS_SESSION
+XDG_SESSION_TYPE=tty
+bus
+pipewire-0
+pipewire-0-manager
+pipewire-0-manager.lock
+pipewire-0.lock
+pulse
+wayland-0
+wayland-0.lock
+processes_mapping_gpu=17
+
+===== UI_PACKAGES
+postmarketos-ui-plasma-mobile
+postmarketos-ui-plasma-mobile-systemd
+postmarketos-ui-plasma-mobile-web
+-- postmarketos-ui-plasma-mobile depends:
+callaudiod
+feedbackd
+plasma-mobile
+postmarketos-base-ui-plasma
+udisks2
+
+-- postmarketos-ui-plasma-mobile-systemd depends:
+/bin/sh
+
+-- postmarketos-ui-plasma-mobile-web depends:
+angelfish
+
+
+===== PROCESSES_FULL
+984|user|343816|/usr/bin/plasmashell|plasma-workspace-99996.6.6-r0|/usr/bin/plasmashell --no-respawn 
+797|user|243024|/usr/bin/kwin_wayland|kwin-99996.6.6-r0|/usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-0 --xwayland-fd 8 --xwayland-fd 9 --xwayland-d
+1975|user|220272|/usr/bin/plasma-settings|plasma-settings-26.04.2-r0|/usr/bin/plasma-settings -m kcm_mobile_wifi 
+830|user|178760|/usr/bin/plasma-keyboard|plasma-keyboard-6.6.6-r0|/usr/bin/plasma-keyboard 
+1812|user|176840|/usr/bin/qmlkonsole|qmlkonsole-26.04.2-r0|/usr/bin/qmlkonsole 
+1020|user|144684|/usr/lib/libexec/polkit-kde-authentication-agent-1|polkit-kde-agent-1-6.6.6-r0|/usr/lib/libexec/polkit-kde-authentication-agent-1 
+943|user|138788|/usr/bin/kded6|kded-6.26.0-r0|/usr/bin/kded6 
+1021|user|110624|/usr/lib/libexec/org_kde_powerdevil|powerdevil-6.6.6-r0|/usr/lib/libexec/org_kde_powerdevil 
+1327|user|109880|/usr/bin/ksecretd|kwallet-6.26.0-r0|/usr/bin/ksecretd 
+1176|user|107184|/usr/lib/libexec/DiscoverNotifier|discover-6.6.6-r0|/usr/lib/libexec/DiscoverNotifier --check-delay 20 
+1608|user|104464|/usr/bin/kwalletd6|kwallet-6.26.0-r0|/usr/bin/kwalletd6 
+1159|user|104460|/usr/bin/kclockd|kclock-26.04.2-r0|/usr/bin/kclockd 
+1269|user|104136|/usr/libexec/xdg-desktop-portal-kde|xdg-desktop-portal-kde-6.6.6-r0|/usr/libexec/xdg-desktop-portal-kde 
+1017|user|103084|/usr/lib/libexec/kactivitymanagerd|kactivitymanagerd-6.6.6-r0|/usr/lib/libexec/kactivitymanagerd 
+938|user|102892|/usr/bin/ksmserver|plasma-workspace-99996.6.6-r0|/usr/bin/ksmserver 
+1022|user|102120|/usr/bin/xembedsniproxy|plasma-workspace-99996.6.6-r0|/usr/bin/xembedsniproxy 
+1019|user|101780|/usr/bin/gmenudbusmenuproxy|plasma-workspace-99996.6.6-r0|/usr/bin/gmenudbusmenuproxy 
+760|user|85904|/usr/bin/startplasma-wayland|plasma-workspace-99996.6.6-r0|startplasma-wayland 
+1165|user|84852|/usr/lib/libexec/spacebar-daemon|spacebar-6.6.6-r0|/usr/lib/libexec/spacebar-daemon 
+1166|user|78308|/usr/lib/libexec/kde-telephony-daemon|plasma-dialer-6.6.6-r0|/usr/lib/libexec/kde-telephony-daemon 
+909|user|74820|/usr/bin/Xwayland|xwayland-24.1.15-r0|/usr/bin/Xwayland :0 -auth /run/user/10000/xauth_LJprOF -listenfd 8 -listenfd 9 -displayfd 80 -wm 85
+1369|user|69068|/usr/libexec/goa-daemon|gnome-online-accounts-3.58.1-r0|/usr/libexec/goa-daemon 
+1170|user|67080|/usr/bin/kunifiedpush-distributor|kunifiedpush-26.04.2-r0|/usr/bin/kunifiedpush-distributor 
+826|user|63128|/usr/bin/wireplumber|wireplumber-0.5.15-r0|/usr/bin/wireplumber 
+791|user|57964|/usr/bin/kwin_wayland_wrapper|kwin-99996.6.6-r0|/usr/bin/kwin_wayland_wrapper --xwayland 
+644|root|34032|/usr/bin/python3|python3-3.14.11-r0|/usr/bin/python3 -Es /usr/sbin/tuned -l -P 
+1371|user|32776|/usr/libexec/evolution-addressbook-factory|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-addressbook-factory 
+754|root|30628|/usr/bin/python3|python3-3.14.11-r0|/usr/bin/python3 -Es /usr/sbin/tuned-ppd -l 
+1361|user|30520|/usr/libexec/evolution-source-registry|evolution-data-server-3.60.2-r2|/usr/libexec/evolution-source-registry 
+1354|user|27132|/usr/lib/bluetooth/obexd|obexd-enhanced-5.86-r1|/usr/lib/bluetooth/obexd -n --capability=!/usr/bin/obex-capabilities 
+1218|user|24528|/usr/libexec/xdg-desktop-portal-gtk|xdg-desktop-portal-gtk-1.15.3-r1|/usr/libexec/xdg-desktop-portal-gtk 
+558|root|22212|/usr/bin/python3|python3-3.14.11-r0|/usr/bin/python3 /usr/bin/sleep-inhibitor 
+1160|user|21184|/usr/lib/libexec/modem-daemon|plasma-dialer-6.6.6-r0|/usr/lib/libexec/modem-daemon 
+1018|user|18184|/usr/lib/libexec/drkonqi-coredump-processor|drkonqi-6.6.6-r0|/usr/lib/libexec/drkonqi-coredump-processor --settle-first --pickup --uid 10000 
+612|root|17572|/usr/sbin/ModemManager|modemmanager-1.25.95_git20260527-r1|/usr/sbin/ModemManager --test-quick-suspend-resume 
+543|root|16876|/usr/sbin/NetworkManager|networkmanager-99991.52.2-r1|/usr/sbin/NetworkManager --no-daemon 
+932|user|16064|/usr/bin/pulseaudio|pulseaudio-17.0-r7|/usr/bin/pulseaudio --start --log-target=syslog 
+320|root|15464|/usr/lib/systemd/systemd-journald|systemd-journald-261-r0|/usr/lib/systemd/systemd-journald 
+1|root|12424|/sbin/init|systemd-261-r0|/sbin/init 
+561|root|12176|/usr/libexec/udisks2/udisksd|udisks2-2.11.0-r2|/usr/libexec/udisks2/udisksd 
+1172|user|11560|/usr/libexec/xdg-desktop-portal|xdg-desktop-portal-1.21.2-r0|/usr/libexec/xdg-desktop-portal 
+2346|root|10044|/usr/libexec/flatpak-system-helper|flatpak-1.16.6_git20261120-r0|/usr/libexec/flatpak-system-helper 
+694|user|9948|/usr/lib/systemd/systemd|systemd-261-r0|/usr/lib/systemd/systemd --user 
+405|root|9752|/usr/lib/systemd/systemd-udevd|systemd-udevd-261-r0|/usr/lib/systemd/systemd-udevd 
+1246|user|9136|/usr/bin/callaudiod|callaudiod-0.1.99-r0|/usr/bin/callaudiod 
+554|polkitd|8800|/usr/lib/polkit-1/polkitd|polkit-9999127-r2|/usr/lib/polkit-1/polkitd --no-debug --log-level=notice 
+564|root|8300|/sbin/wpa_supplicant|wpa_supplicant-2.11-r4|/sbin/wpa_supplicant -u 
+2692|root|7868|sshd-session.pam: user [priv]||sshd-session.pam: user [priv]       
+1175|user|7596|/usr/libexec/geoclue-2.0/demos/agent|geoclue-2.8.1-r0|/usr/libexec/geoclue-2.0/demos/agent 
+553|root|7228|/usr/libexec/iio-sensor-proxy|iio-sensor-proxy-3.9-r2|/usr/libexec/iio-sensor-proxy 
+761|root|7008|/usr/libexec/upowerd|upower-99991.91.0-r2|/usr/libexec/upowerd 
+825|user|6832|/usr/bin/pipewire|pipewire-1.6.8-r4|/usr/bin/pipewire 
+1385|user|6528|/usr/libexec/goa-identity-service|gnome-online-accounts-3.58.1-r0|/usr/libexec/goa-identity-service 
+1036|user|6480|/usr/libexec/pulse/gsettings-helper|pulseaudio-17.0-r7|/usr/libexec/pulse/gsettings-helper 
+1069|user|6452|/usr/libexec/feedbackd|feedbackd-0.8.9-r2|/usr/libexec/feedbackd 
+990|user|6064|/usr/libexec/at-spi2-registryd|at-spi2-core-2.60.5-r0|/usr/libexec/at-spi2-registryd --use-gnome-session 
+955|root|5676|/usr/libexec/qmi-proxy|libqmi-1.38.0_git20260414-r0|/usr/libexec/qmi-proxy 
+2696|user|5388|sshd-session.pam: user@notty||sshd-session.pam: user@notty        
+560|root|5372|/usr/lib/systemd/systemd-logind|systemd-logind-261-r0|/usr/lib/systemd/systemd-logind 
+926|user|5244|/usr/libexec/at-spi-bus-launcher|at-spi2-core-2.60.5-r0|/usr/libexec/at-spi-bus-launcher 
+1207|user|4884|/usr/libexec/xdg-document-portal|xdg-document-portal-1.21.2-r0|/usr/libexec/xdg-document-portal 
+1931|root|4668|sshd.pam: /usr/sbin/sshd.pam -D [listener] 0 of 10-100 startups||sshd.pam: /usr/sbin/sshd.pam -D [listener] 0 of 10-100 startups 
+994|user|4484|/usr/libexec/dconf-service|dconf-0.49.0-r1|/usr/libexec/dconf-service 
+546|root|4388|/usr/lib/bluetooth/bluetoothd|bluez-5.86-r2|/usr/lib/bluetooth/bluetoothd 
+1194|user|4296|/usr/libexec/xdg-permission-store|xdg-desktop-portal-1.21.2-r0|/usr/libexec/xdg-permission-store 
+389|systemd-timesync|4120|/usr/lib/systemd/systemd-timesyncd|systemd-timesyncd-261-r0|/usr/lib/systemd/systemd-timesyncd 
+388|systemd-oom|4120|/usr/lib/systemd/systemd-oomd|systemd-261-r0|/usr/lib/systemd/systemd-oomd 
+1352|user|3888|/usr/bin/xsettingsd|xsettingsd-1.0.2-r3|/usr/bin/xsettingsd 
+4718|root|3316|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+4717|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+4306|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+4303|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+4302|root|3312|systemd-nsresourcework: waiting...||systemd-nsresourcework: waiting... 
+408|root|3312|/usr/lib/systemd/systemd-nsresourced|systemd-261-r0|/usr/lib/systemd/systemd-nsresourced 
+542|messagebus|2972|/usr/bin/dbus-broker|dbus-broker-999937-r1|dbus-broker --log 10 --controller 9 --machine-id 1d53e970e2744827bb6be88decc9cb86 --max-bytes 536870
+538|messagebus|2916|/usr/bin/dbus-broker-launch|dbus-broker-999937-r1|/usr/bin/dbus-broker-launch --scope system --audit 
+737|user|2752|(sd-pam)||(sd-pam) 
+717|user|2744|(sd-pam)||(sd-pam) 
+759|user|2732|/usr/bin/dbus-broker|dbus-broker-999937-r1|dbus-broker --log 11 --controller 10 --machine-id 1d53e970e2744827bb6be88decc9cb86 --max-bytes 10000
+936|user|2556|/usr/bin/dbus-daemon|dbus-99991.16.2-r1|/usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-a
+758|user|2524|/usr/bin/dbus-broker-launch|dbus-broker-999937-r1|/usr/bin/dbus-broker-launch --scope user 
+1157|user|2476|/usr/bin/mpris-proxy|bluez-5.86-r2|/usr/bin/mpris-proxy 
+545|avahi|2296|avahi-daemon: running [pine64-pinephonepro.local]||avahi-daemon: running [pine64-pinephonepro.local] 
+2180|dnsmasq|2036|/usr/sbin/dnsmasq|dnsmasq-dnssec-dbus-2.92_p2-r0|/usr/sbin/dnsmasq --no-resolv --keep-in-foreground --no-hosts --bind-interfaces --pid-file=/run/Netw
+550|root|1704|/usr/sbin/hkdm|hkdm-0.3.2-r0|/usr/sbin/hkdm 
+555|rtkit|1428|/usr/libexec/rtkit-daemon|rtkit-0.14-r0|/usr/libexec/rtkit-daemon 
+671|user|1184|/bin/sh|busybox-binsh-1.37.0-r32|/bin/sh /usr/bin/startplasmamobile 
+2697|user|1180|/usr/bin/busybox||sh -s 
+4915|user|1128|/usr/bin/busybox||sh -s 
+1819|user|1128|/usr/bin/busybox||/bin/ash 
+672|root|1028|/usr/sbin/agetty||/usr/sbin/agetty --noreset --noclear --keep-baud 115200,57600,38400,9600 - vt220 
+132|root|1028|/usr/bin/logger|logger-2.42.3-r1|logger -t [pmOS-rd] -p user.info 
+130|root|976|/bin/busybox|busybox-1.37.0-r32|/bin/busybox ash /init splash 
+4916|user|968|/usr/bin/busybox||sort -t| -k3 -rn 
+131|root|964|/usr/bin/tee|busybox-1.37.0-r32|tee /pmOS_init.log 
+592|avahi|936|avahi-daemon: chroot helper||avahi-daemon: chroot helper 
+1213|root|628|/usr/bin/fusermount3|fuse3-3.18.3-r0|fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/10000/doc 
+197|root|580|/usr/bin/unudhcpd|unudhcpd-0.3.0-r0|unudhcpd -i usb0 -s 172.16.42.1 -c 172.16.42.2 
+kernel_threads=135
+
+===== SERVICES_PACKAGES
+avahi-daemon.service|system|/usr/lib/systemd/system/avahi-daemon.service|avahi-systemd-0.9_rc4-r0
+bluetooth.service|system|/usr/lib/systemd/system/bluetooth.service|bluez-systemd-5.86-r2
+dbus-broker.service|system|/usr/lib/systemd/system/dbus-broker.service|dbus-broker-systemd-999937-r1
+flatpak-system-helper.service|system|/usr/lib/systemd/system/flatpak-system-helper.service|flatpak-systemd-1.16.6_git20261120-r0
+hkdm.service|system|/usr/lib/systemd/system/hkdm.service|hkdm-systemd-0.3.2-r0
+iio-sensor-proxy.service|system|/usr/lib/systemd/system/iio-sensor-proxy.service|iio-sensor-proxy-systemd-3.9-r2
+ModemManager.service|system|/usr/lib/systemd/system/ModemManager.service|modemmanager-systemd-1.25.95_git20260527-r1
+NetworkManager.service|system|/usr/lib/systemd/system/NetworkManager.service|networkmanager-systemd-99991.52.2-r1
+plasma-mobile.service|system|/usr/lib/systemd/system/plasma-mobile.service|plasma-mobile-systemd-6.6.6-r0
+polkit.service|system|/usr/lib/systemd/system/polkit.service|polkit-systemd-9999127-r2
+rtkit-daemon.service|system|/usr/lib/systemd/system/rtkit-daemon.service|rtkit-systemd-0.14-r0
+serial-getty@ttyS2.service|system|/usr/lib/systemd/system/serial-getty@.service|systemd-261-r0
+sleep-inhibitor.service|system|/usr/lib/systemd/system/sleep-inhibitor.service|sleep-inhibitor-systemd-1.25-r2
+sshd.service|system|/usr/lib/systemd/system/sshd.service|openssh-server-pam-systemd-122-r0
+systemd-journald.service|system|/usr/lib/systemd/system/systemd-journald.service|systemd-journald-261-r0
+systemd-logind.service|system|/usr/lib/systemd/system/systemd-logind.service|systemd-logind-261-r0
+systemd-nsresourced.service|system|/usr/lib/systemd/system/systemd-nsresourced.service|systemd-261-r0
+systemd-oomd.service|system|/usr/lib/systemd/system/systemd-oomd.service|systemd-261-r0
+systemd-timesyncd.service|system|/usr/lib/systemd/system/systemd-timesyncd.service|systemd-timesyncd-261-r0
+systemd-udevd.service|system|/usr/lib/systemd/system/systemd-udevd.service|systemd-udevd-261-r0
+tuned-ppd.service|system|/usr/lib/systemd/system/tuned-ppd.service|tuned-systemd-2.27.0-r1
+tuned.service|system|/usr/lib/systemd/system/tuned.service|tuned-systemd-2.27.0-r1
+udisks2.service|system|/usr/lib/systemd/system/udisks2.service|udisks2-systemd-2.11.0-r2
+upower.service|system|/usr/lib/systemd/system/upower.service|upower-systemd-99991.91.0-r2
+user@10000.service|system|/usr/lib/systemd/system/user@.service|systemd-261-r0
+wpa_supplicant.service|system|/usr/lib/systemd/system/wpa_supplicant.service|wpa_supplicant-systemd-2.11-r4
+app-geocluex2ddemox2dagent@autostart.service|user||
+app-mprisx2dproxy@autostart.service|user||
+app-org.kde.discover.notifier@autostart.service|user|/run/user/10000/systemd/generator.late/app-org.kde.discover.notifier@autostart.service|
+app-org.kde.kclockdx2dautostart@autostart.service|user||
+app-org.kde.modem.daemon@autostart.service|user|/run/user/10000/systemd/generator.late/app-org.kde.modem.daemon@autostart.service|
+app-org.kde.qmlkonsole@24abe86ad7ae4878b45252d93d7c3b69.service|user|/run/user/10000/systemd/transient/app-org.kde.qmlkonsole@24abe86ad7ae4878b45252d93d7c3b69.service|
+app-org.kde.spacebar.daemon@autostart.service|user|/run/user/10000/systemd/generator.late/app-org.kde.spacebar.daemon@autostart.service|
+app-org.kde.telephony.daemon@autostart.service|user|/run/user/10000/systemd/generator.late/app-org.kde.telephony.daemon@autostart.service|
+app-plasmax2dsettings@a596cc13542646deb7942b19ee027f5e.service|user||
+at-spi-dbus-bus.service|user|/usr/lib/systemd/user/at-spi-dbus-bus.service|at-spi2-core-systemd-2.60.5-r0
+dbus-:1.2-org.bluez.obex@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.bluez.obex@0.service|
+dbus-:1.2-org.freedesktop.impl.portal.desktop.kwallet@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.freedesktop.impl.portal.desktop.kwallet@0.service|
+dbus-:1.2-org.gnome.Identity@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.gnome.Identity@0.service|
+dbus-:1.2-org.gnome.OnlineAccounts@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.gnome.OnlineAccounts@0.service|
+dbus-:1.2-org.kde.kwalletd6@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.kde.kwalletd6@0.service|
+dbus-:1.2-org.mobian_project.CallAudio@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.mobian_project.CallAudio@0.service|
+dbus-:1.2-org.sigxcpu.Feedback@0.service|user|/run/user/10000/systemd/transient/dbus-:1.2-org.sigxcpu.Feedback@0.service|
+dbus-broker.service|user|/usr/lib/systemd/user/dbus-broker.service|dbus-broker-systemd-999937-r1
+dconf.service|user|/usr/lib/systemd/user/dconf.service|dconf-systemd-0.49.0-r1
+drkonqi-coredump-pickup.service|user|/usr/lib/systemd/user/drkonqi-coredump-pickup.service|drkonqi-6.6.6-r0
+evolution-addressbook-factory.service|user|/usr/lib/systemd/user/evolution-addressbook-factory.service|evolution-data-server-systemd-3.60.2-r2
+evolution-source-registry.service|user|/usr/lib/systemd/user/evolution-source-registry.service|evolution-data-server-systemd-3.60.2-r2
+kunifiedpush-distributor.service|user|/usr/lib/systemd/user/kunifiedpush-distributor.service|kunifiedpush-systemd-26.04.2-r0
+pipewire.service|user|/usr/lib/systemd/user/pipewire.service|pipewire-systemd-1.6.8-r4
+plasma-gmenudbusmenuproxy.service|user|/usr/lib/systemd/user/plasma-gmenudbusmenuproxy.service|plasma-workspace-systemd-99996.6.6-r0
+plasma-kactivitymanagerd.service|user|/usr/lib/systemd/user/plasma-kactivitymanagerd.service|kactivitymanagerd-systemd-6.6.6-r0
+plasma-kded6.service|user|/usr/lib/systemd/user/plasma-kded6.service|kded-systemd-6.26.0-r0
+plasma-ksmserver.service|user|/usr/lib/systemd/user/plasma-ksmserver.service|plasma-workspace-systemd-99996.6.6-r0
+plasma-kwin_wayland.service|user|/usr/lib/systemd/user/plasma-kwin_wayland.service|kwin-systemd-99996.6.6-r0
+plasma-plasmashell.service|user|/usr/lib/systemd/user/plasma-plasmashell.service|plasma-workspace-systemd-99996.6.6-r0
+plasma-polkit-agent.service|user|/usr/lib/systemd/user/plasma-polkit-agent.service|polkit-kde-agent-1-systemd-6.6.6-r0
+plasma-powerdevil.service|user|/usr/lib/systemd/user/plasma-powerdevil.service|powerdevil-systemd-6.6.6-r0
+plasma-xdg-desktop-portal-kde.service|user|/usr/lib/systemd/user/plasma-xdg-desktop-portal-kde.service|xdg-desktop-portal-kde-systemd-6.6.6-r0
+plasma-xembedsniproxy.service|user|/usr/lib/systemd/user/plasma-xembedsniproxy.service|plasma-workspace-systemd-99996.6.6-r0
+wireplumber.service|user|/usr/lib/systemd/user/wireplumber.service|wireplumber-systemd-0.5.15-r0
+xdg-desktop-portal-gtk.service|user|/usr/lib/systemd/user/xdg-desktop-portal-gtk.service|xdg-desktop-portal-gtk-systemd-1.15.3-r1
+xdg-desktop-portal.service|user|/usr/lib/systemd/user/xdg-desktop-portal.service|xdg-desktop-portal-systemd-1.21.2-r0
+xdg-document-portal.service|user|/usr/lib/systemd/user/xdg-document-portal.service|xdg-desktop-portal-systemd-1.21.2-r0
+xdg-permission-store.service|user|/usr/lib/systemd/user/xdg-permission-store.service|xdg-desktop-portal-systemd-1.21.2-r0
+-- enabled unit files (system)
+  alsa-restore.service
+  alsa-state.service
+  avahi-daemon.service
+  bluetooth.service
+  dbus-broker.service
+  drkonqi-coredump-processor@.service
+  eg25-manager.service
+  getty@.service
+  hkdm.service
+  ModemManager.service
+  NetworkManager-dispatcher.service
+  NetworkManager-wait-online.service
+  NetworkManager.service
+  nftables.service
+  plasma-mobile.service
+  postmarketos-zram-swap.service
+  rtkit-daemon.service
+  sleep-inhibitor.service
+  systemd-boot-clear-sysfail.service
+  systemd-boot-update.service
+  systemd-confext.service
+  systemd-oomd.service
+  systemd-pstore.service
+  systemd-sysext.service
+  systemd-time-wait-sync.service
+  systemd-timesyncd.service
+  systemd-tpm2-clear.service
+  tuned-ppd.service
+  tuned.service
+  udisks2.service
+  wpa_supplicant.service
+  avahi-daemon.socket
+  systemd-mountfsd.socket
+  systemd-nsresourced.socket
+  systemd-oomd.socket
+  systemd-report-basic.socket
+  systemd-report-cgroup.socket
+  machines.target
+  reboot.target
+  remote-cryptsetup.target
+  remote-fs.target
+  remote-integritysetup.target
+  remote-veritysetup.target
