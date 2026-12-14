@@ -4,7 +4,7 @@ Collected 2026-12-11 over SSH from the Nura v26.06 Phosh image, with `tools/phon
 Everything here was read from the running phone unless marked otherwise.
 
 ## SoC, memory
-- Device tree: `pine64,pinephone-pro`, `rockchip,rk3399`. Kernel 7.0.0 (package `linux-postmarketos-rockchip` 7.0.14-r0), device package `device-pine64-pinephonepro` 8-r1.
+- Device tree: `pine64,pinephone-pro`, `rockchip,rk3399`. Kernel 7.0.0 (package `linux-postmarketos-rockchip` 7.0.14-r0: **unverified, probably wrong**: v26.06 `device-pine64-pinephonepro` 8-r1 depends on `linux-pine64-pinephonepro` 7.0 (megi-based), which reports 7.0.0; our bare image runs that), device package `device-pine64-pinephonepro` 8-r1.
 - CPU: 4× Cortex-A53 at most **1.008 GHz** + 2× Cortex-A72 at most **1.5 GHz** (RK3399S limits, from cpufreq). Governor `schedutil`.
 - GPU: Panfrost, devfreq 200–**600 MHz** (kernel rejects the 800 MHz step: "OPP not supported by regulators").
 - RAM 3854 MB; swap is 5.6 GB zram (zstd).
@@ -70,3 +70,15 @@ Everything here was read from the running phone unless marked otherwise.
   it used 13.5 min CPU over 7 h 40 min.
 - Implication for F-Phone: real battery life needs working `deep` suspend (or much lower s2idle draw) + modem wake-ups;
   this is kernel/device territory (see Decisions: software first), but the shell must drive suspend well.
+
+## Cameras (2026-12-14, own image, kernel from Nura v26.06)
+- Front OV8858 → ISP0 (`/dev/media0`, selfpath `/dev/video1`): **works** (1632x1224 → 960x720 XR24 via media-ctl + v4l2-ctl).
+  Raw output is dark + green (no 3A: nothing sets exposure / white balance).
+- Rear IMX258 (+ dw9714 focus, sgm3140 flash) → ISP1 (`/dev/media1`, `/dev/video5`): **works** (2026-12-14),
+  libcamera `cam -c 2` 30 fps on our bare image (fresh SD boot), also after front use and after a deep suspend.
+  Same kernel as Phosh (`linux-pine64-pinephonepro` 7.0-r3, identical build), same modules.
+  - Earlier on the long-running eMMC boot (hours up, many deep-suspend cycles): **zero frames**, ISP1 interrupt
+    count stuck at 0, even via libcamera. Not reproduced; trigger unknown. If seen again: check `grep rkisp
+    /proc/interrupts` (IRQ 76 / ff924000), then reboot.
+  - Our raw V4L2 rear path (`play/cam`, own media-ctl wiring) fails with ENOLINK ("link has been severed"):
+    our bug (pad formats), not hardware. Use libcamera.

@@ -1,0 +1,27 @@
+  accounts-daemon.service     loaded active running Accounts
+  apk-polkit-server.service   loaded active running PolKit s
+  avahi-daemon.service        loaded active running Avahi mD
+  bluetooth.service           loaded active running Bluetoot
+  dbus-broker.service         loaded active running D-Bus Sy
+  greetd.service              loaded active running Greeter 
+  hkdm.service                loaded active running Hotkey D
+  iio-sensor-proxy.service    loaded active running IIO Sens
+  ModemManager.service        loaded active running Modem Ma
+  NetworkManager.service      loaded active running Network 
+  polkit.service              loaded active running Authoriz
+  rtkit-daemon.service        loaded active running Realtime
+  serial-getty@ttyS2.service  loaded active running Serial G
+  sleep-inhibitor.service     loaded active running Sleep In
+  sshd.service                loaded active running OpenSSH 
+  systemd-journald.service    loaded active running Journal 
+  systemd-logind.service      loaded active running User Log
+  systemd-nsresourced.service loaded active running Namespac
+  systemd-oomd.service        loaded active running Userspac
+  systemd-timesyncd.service   loaded active running Network 
+  systemd-udevd.service       loaded active running Rule-bas
+  tuned-ppd.service           loaded active running PPD-to-T
+  tuned.service               loaded active running Dynamic 
+  udisks2.service             loaded active running Disk Man
+  upower.service              loaded active running Daemon f
+  user@10000.service          loaded active running User Man
+  wpa_supplicant.service      loaded active running WPA supp

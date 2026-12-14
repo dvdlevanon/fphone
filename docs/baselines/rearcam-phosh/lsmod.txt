@@ -1,0 +1,102 @@
+Module                  Size  Used by
+adc_keys               12288  0
+af8133j                16384  0
+af_alg                 32768  6 algif_hash,algif_skcipher
+algif_hash             20480  1
+algif_skcipher         12288  1
+autofs4                53248  2
+binfmt_misc            24576  1
+bluetooth             933888  40 btsdio,hci_uart,btbcm,bnep,rfcomm
+bnep                   32768  2
+brcmfmac              368640  1 brcmfmac_wcc
+brcmfmac_wcc           12288  0
+brcmutil               28672  1 brcmfmac
+btbcm                  24576  1 hci_uart
+btsdio                 20480  0
+cfg80211             1249280  1 brcmfmac
+crc8                   12288  1 pinephone_keyboard
+dw9714                 12288  2
+efivarfs               28672  1
+evdev                  28672  10
+fuse                  204800  5
+ghash_ce               20480  0
+goodix_ts              32768  0
+gpio_vibra             12288  0
+hantro_vpu            299008  0
+hci_uart               69632  0
+imx258                 24576  0
+industrialio_triggered_buffer    12288  3 inv_mpu6050,rockchip_saradc,af8133j
+inv_mpu6050            45056  2 inv_mpu6050_i2c
+inv_mpu6050_i2c        16384  0
+inv_sensors_timestamp    12288  1 inv_mpu6050
+joydev                 32768  0
+kfifo_buf              16384  1 industrialio_triggered_buffer
+led_class_multicolor    16384  1 leds_group_multicolor
+leds_gpio              12288  3
+leds_group_multicolor    12288  0
+leds_sgm3140           12288  0
+ledtrig_pattern        16384  0
+libcomposite           90112  11 u_ether,usb_f_ncm
+matrix_keymap          12288  1 pinephone_keyboard
+mc                     77824  14 rockchip_vdec,v4l2_async,videodev,v4l2_flash_led_class,ov8858,rockchip_isp1,videobuf2_v4l2,dw9714,hantro_vpu,videobuf2_common,imx258,v4l2_mem2mem
+mii                    20480  1 usbnet
+nf_conntrack          139264  1 nft_ct
+nf_defrag_ipv4         12288  1 nf_conntrack
+nf_defrag_ipv6         24576  1 nf_conntrack
+nf_reject_ipv4         12288  1 nft_reject_inet
+nf_reject_ipv6         20480  1 nft_reject_inet
+nf_tables             294912  118 nft_ct,nft_reject_inet,nft_reject
+nft_ct                 20480  3
+nft_reject             12288  1 nft_reject_inet
+nft_reject_inet        12288  1
+nls_cp437              16384  1
+option                 65536  1
+ov8858                 24576  0
+pinephone_keyboard     12288  0
+pl330                  32768  4
+qmi_wwan               40960  0
+reboot_mode            12288  1 syscon_reboot_mode
+rfcomm                 94208  16
+rockchip_isp1         122880  17
+rockchip_rga           28672  0
+rockchip_saradc        24576  0
+rockchip_vdec         114688  0
+sch_fq_codel           20480  2
+snd                   110592  10 snd_soc_hdmi_codec,snd_timer,snd_soc_core,snd_pcm
+snd_pcm               172032  5 snd_soc_hdmi_codec,snd_soc_rt5640,snd_soc_simple_card_utils,snd_soc_core,snd_pcm_dmaengine
+snd_pcm_dmaengine      16384  1 snd_soc_core
+snd_soc_core          299008  6 snd_soc_hdmi_codec,snd_soc_rt5640,snd_soc_simple_amplifier,snd_soc_simple_card_utils,snd_soc_rockchip_i2s,snd_soc_simple_card
+snd_soc_hdmi_codec     24576  0
+snd_soc_rl6231         16384  1 snd_soc_rt5640
+snd_soc_rockchip_i2s    28672  2
+snd_soc_rt5640        135168  1
+snd_soc_simple_amplifier    12288  1
+snd_soc_simple_card    20480  3
+snd_soc_simple_card_utils    32768  1 snd_soc_simple_card
+snd_timer              49152  1 snd_pcm
+soundcore              12288  1 snd
+stk3310                20480  0
+syscon_reboot_mode     12288  0
+tun                    65536  0
+u_ether                36864  1 usb_f_ncm
+uhid                   24576  0
+usb_f_ncm              32768  2
+usb_wwan               24576  1 option
+usbnet                 57344  1 qmi_wwan
+usbserial              65536  4 usb_wwan,option
+v4l2_async             28672  6 v4l2_fwnode,v4l2_flash_led_class,ov8858,rockchip_isp1,dw9714,imx258
+v4l2_cci               12288  1 imx258
+v4l2_flash_led_class    12288  2 leds_sgm3140
+v4l2_fwnode            32768  7 ov8858,rockchip_isp1,imx258
+v4l2_h264              16384  2 rockchip_vdec,hantro_vpu
+v4l2_isp               16384  1 rockchip_isp1
+v4l2_jpeg              12288  1 hantro_vpu
+v4l2_mem2mem           45056  3 rockchip_vdec,hantro_vpu,rockchip_rga
+v4l2_vp9               32768  2 rockchip_vdec,hantro_vpu
+videobuf2_common       77824  10 rockchip_vdec,rockchip_isp1,videobuf2_vmalloc,videobuf2_dma_contig,videobuf2_v4l2,hantro_vpu,rockchip_rga,videobuf2_dma_sg,v4l2_mem2mem,videobuf2_memops
+videobuf2_dma_contig    24576  5 rockchip_vdec,rockchip_isp1,hantro_vpu
+videobuf2_dma_sg       20480  1 rockchip_rga
+videobuf2_memops       16384  3 videobuf2_vmalloc,videobuf2_dma_contig,videobuf2_dma_sg
+videobuf2_v4l2         32768  5 rockchip_vdec,rockchip_isp1,hantro_vpu,rockchip_rga,v4l2_mem2mem
+videobuf2_vmalloc      20480  1 rockchip_isp1
+videodev              344064  29 rockchip_vdec,v4l2_async,v4l2_fwnode,v4l2_flash_led_class,ov8858,rockchip_isp1,videobuf2_v4l2,dw9714,hantro_vpu,rockchip_rga,imx258,v4l2_mem2mem

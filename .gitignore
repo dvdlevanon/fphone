@@ -4,3 +4,7 @@ pine/pmbootstrap_v3.cfg
 pine/out/
 secrets/
 play/typer/typer
+play/cam/cam
+play/cam/lcgrab/lcgrab
+play/cam/compare/
+camera-raw/

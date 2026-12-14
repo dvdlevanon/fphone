@@ -1,0 +1,15 @@
+# F-Phone developer tools for the dev image (meta package: dependencies only). Each: what + why.
+#  v4l-utils: media-ctl / v4l2-ctl, to inspect and wire the camera pipeline (camera experiment).
+pkgname=fphone-dev-tools
+pkgver=1
+pkgrel=0
+pkgdesc="F-Phone developer tools (dev image only)"
+url="https://nura.eco/"
+arch="noarch"
+license="MIT"
+depends="v4l-utils"
+options="!check"
+
+package() {
+	mkdir -p "$pkgdir"
+}

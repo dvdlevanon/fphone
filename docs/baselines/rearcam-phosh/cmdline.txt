@@ -1,0 +1,1 @@
+BOOT_IMAGE=/vmlinuz quiet splash plymouth.ignore-serial-consoles plymouth.prefer-fbcon console=tty0 earlycon=uart8250,mmio32,0xff1a0000 console=ttyS2,115200 panic=10 coherent_pool=1M loglevel=1 mem_sleep_default=s2idle pmos.force-partition-resize fw_devlink=off pmos_boot_uuid=7F11-531A pmos_root_uuid=0f5b9c09-6403-4426-ae57-89dbf90cf4d6 pmos_rootfsopts=defaults
