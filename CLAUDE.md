@@ -114,10 +114,10 @@ Stop at the end of each phase for David's go-ahead.
 - 2026-12-14: Blind test (gallery `play/cam/compare/generic/`): **recipe #42 beat libcamera ISP** (stock and our tuning, all EVs). Decision: keep the CPU recipe, made **generic**: `livegrab`/`rawgrab`/`develop` read black level, LSC, CCM from the libcamera tuning yaml (`lcgrab/tuning.h`, file found by sensor model), CFA order/sizes/gain range/rotation from libcamera. No sensor constants in code (`ov8858_calib.h` now unused). Regression vs #42: JPEG-vs-JPEG diff 0.0012. Front live ~60 ms/frame, rear ~86 ms; photo develop front 2.8 s, rear (13 MP) 4.0 s. `cam app` has a front/rear switch. Rear: black = libcamera default 64 (checked on raw), no CCM yet.
 
 ## Resume here (2026-12-14)
-- **Camera (paused, current):** everything in `docs/camera.md`. Next = hardware vs software 2x2 blind test with the Pixel (needs David: Open Camera RAW + adb or file copy). Phone now: Phosh on eMMC, **our image on SD** (boot with Volume Down; `ssh user@192.168.1.133`), camera tools built in `~`.
+- **Camera (paused 2026-12-15, David moved on):** everything in `docs/camera.md`. Postponed: hardware vs software 2x2 blind test with the Pixel. Phone now: Phosh on eMMC, **our image on SD** (boot with Volume Down; `ssh user@192.168.1.133`), camera tools built in `~`.
 - (Older) Phone: **our image bare-console-wifi-1 on eMMC** (UI console, systemd, sshd + David's key, dev Wi-Fi,
   sleep-inhibitor masked). `ssh user@192.168.1.157` (DHCP). Fallback: USB cable + `make usbnet` + `make ssh`.
 - Build: `make image` → David flashes with `tools/flash-emmc.sh /dev/sdX` (UMS, Volume Up). See `docs/build.md`.
 - Inventory: `docs/inventory/bare-console-wifi-1.html`. Power paused (checklist in `docs/power.md`). Now: `typer` experiment. Next image: permanent Wi-Fi MAC (in recipe).
 - Gotcha: after reboot `mem_sleep` is s2idle again; tests use the one-line command in `docs/power.md`.
-- Nothing is committed yet. Ask before committing.
+- Ask before committing.

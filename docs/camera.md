@@ -1,6 +1,6 @@
 # Camera (play/cam, throwaway experiment)
 
-Status 2026-12-14. Code in `play/cam/`; raw test material in `camera-raw/` (gitignored: shows David's face).
+Status 2026-12-15: **paused** (David moved on; Pixel test postponed). Code in `play/cam/`; raw test material in `camera-raw/` (gitignored: shows David's face).
 
 ## How cameras work generically (research, 2026-12-14)
 No per-phone-model kernel code. Four layers:
@@ -31,6 +31,27 @@ Upstream PinePhone Pro tuning files (2023) have LSC only (from the Rockchip Andr
   Copy `play/cam/tuning/` to `~/tuning/` on the phone.
 - Other helpers: `lcgrab` (libcamera ISP viewfinder + full-res still on stdin "s"; still stream must be listed first to get full size), `tools/blind-generic.sh <ip>` (blind set ISP vs recipe).
 
+## Process (how we test)
+- Blind sets only: `tools/blind-generic.sh <ip>` captures, scales to 1600x1200, numbers files randomly into
+  `play/cam/compare/<set>/` (gitignored), key written to a file David doesn't open (`KEY=<path>`). Gallery = copy of
+  `camera-raw/gallery.html` (keys 1/2/3/x/0, click = full screen). David ranks; Claude only checks validity
+  (orientation, nothing moved in the scene), never quality. Redo a set if people/hands moved.
+- Phone on a stand, same scene/light for every image in a set; backlight up before judging on the phone.
+- Regression check for recipe changes: develop the same raw (`camera-raw/pinephone-raw/scene/02-33000us-g1.00-3.raw`)
+  and compare to the #42 JPEG (mean diff must stay ~0.001).
+- Phone used: our image on SD (boot holding Volume Down), `ssh user@192.168.1.133`; tools + `tuning/` in `~`;
+  DRM apps run as `sudo ./cam ...` on the phone only.
+
+## Verified facts (libcamera v0.7.1, rkisp1)
+- Raw buffers: 16-bit big-endian words, value = word>>6 (10-bit). Front OV8858 BGGR 3264x2448 (binned 1632x1224),
+  rotation 90, front. Rear IMX258 RGGB 4208x3120 (live 2104x1560), rotation 270, back, max analogue gain 16.
+- Screen turn = (360 − libcamera Rotation) % 360; mirror preview when Location == front.
+- Tuning yaml: looked up in `$LIBCAMERA_IPA_CONFIG_PATH/rkisp1/<model>.yaml`, then /etc, then /usr/share.
+  BLC values in 16-bit units (default 4096 = 64 at 10-bit); Ccm = `ccms: - ct, ccm[9], offsets[3]`; gamma via
+  GammaOutCorrection. No upstream rkisp1 file has CCM or gamma.
+- Two streams {StillCapture, Viewfinder}: the first gets the main path (full size); viewfinder first caps stills ~1600x1200.
+- `ov8858_calib.h` is no longer used (data now in the yaml).
+
 ## Known weaknesses
 - Rear: no colour matrix yet (needs calibration raws); black level = libcamera default 64 (checked on raw, OK).
 - Black level no longer gain-dependent (front measured 16.2 @ g1 … 21 @ g16): costs some quality in the dark.
@@ -46,4 +67,4 @@ Upstream PinePhone Pro tuning files (2023) have LSC only (from the Rockchip Andr
 A vs C = pure hardware gap; C vs D = what Google's software adds; A vs B = our software headroom.
 Pixel raw: **Open Camera** (RAW = "JPEG and DNG", true single frame); Google Camera's DNG is probably already
 multi-frame merged (**unverified**). Transfer: adb (USB debugging; lets Claude trigger both phones at once) or
-David shoots + copies files (scene must stay still). David's choice pending.
+David shoots + copies files (scene must stay still). Postponed by David (2026-12-15).
